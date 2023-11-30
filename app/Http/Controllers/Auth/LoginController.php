@@ -11,4 +11,20 @@ class LoginController extends Controller
     {
         return view('auth.login');
     }
+
+    public function store(Request $request)
+    {
+        // dd($request->all());
+        $credentials = $request->validate([
+            'email' => ['required'],
+            'password' => ['required'],
+        ]);
+
+        if (auth()->attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect()->intended('/dashboard-staff')->with('success', 'Login berhasil');
+        } else {
+            return back()->with('error', 'Login gagal, Pastikan email dan password benar');
+        }
+    }
 }

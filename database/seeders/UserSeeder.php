@@ -18,13 +18,13 @@ class UserSeeder extends Seeder
                 'name' => 'Admin',
                 'email' => 'admin@admin.com',
                 'role' => 'admin',
-                'password' => bcrypt('1234565678'),
+                'password' => bcrypt('12345678'),
             ],
             [
                 'name' => 'Super Admin',
                 'email' => 'superadmin@gmail.com',
                 'role' => 'superadmin',
-                'password' => bcrypt('1234565678'),
+                'password' => bcrypt('12345678'),
             ],
 
         ];

@@ -18,7 +18,7 @@
                         <h1 class="mb-5">IKP RUMAH SAKIT QADR</h1>
                         <h4>Login</h4>
 
-                        <form>
+                        <form method="POST" action="{{ route('login.store') }}">
                             @csrf
                             <div class="form-floating mb-3">
                                 <input type="email" class="form-control" id="floatingInput"
