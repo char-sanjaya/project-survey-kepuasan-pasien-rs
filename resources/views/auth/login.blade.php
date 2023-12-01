@@ -16,6 +16,19 @@
                 <div class="card shadow mt-5">
                     <div class="card-body text-center">
                         <h1 class="mb-5">IKP RUMAH SAKIT QADR</h1>
+                        @if (session('error'))
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <strong>Whoops!</strong> {{ session('error') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                    aria-label="Close"></button>
+                            </div>
+                        @elseif (session('success'))
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                <strong>Success!</strong> {{ session('success') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                    aria-label="Close"></button>
+                            </div>
+                        @endif
                         <h4>Login</h4>
 
                         <form method="POST" action="{{ route('login.store') }}">

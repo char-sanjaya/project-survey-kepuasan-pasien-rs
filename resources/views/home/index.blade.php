@@ -16,7 +16,7 @@
             </p>
         </div>
         <div class="col">
-            <img class="img-fluid" src="../assets/img/home-image.png" alt=""">
+            <img class="img-fluid" src="{{ asset('assets/img/home-image.png') }}" alt=""">
         </div>
     </div>
     <div class="row mt-5 bg-custom">
@@ -29,7 +29,7 @@
     </div>
     <div class="row mt-3">
         <div class="col">
-            <img class="img-fluid" src="../assets/img/home-image.png" alt=""">
+            <img class="img-fluid" src="{{ asset('assets/img/home-image.png') }}" alt=""">
         </div>
         <div class="col">
             <div class="row mt-5 text-center">
@@ -67,7 +67,7 @@
             </p>
         </div>
         <div class="col">
-            <img class="img-fluid" src="../assets/img/charts.png" alt=""">
+            <img class="img-fluid" src="{{ asset('assets/img/charts.png') }}" alt=""">
         </div>
     </div>
 

@@ -5,6 +5,9 @@ use App\Http\Controllers\Dashboard\IndexController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Dashboard\IndeksController;
+use App\Http\Controllers\Dashboard\KuisionerController;
+use App\Http\Controllers\Dashboard\JawabanController;
 
 
 /*
@@ -20,6 +23,8 @@ use App\Http\Controllers\Auth\LogoutController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('/kritik-saran', [HomeController::class, 'kritikSaran'])->name('kritik-saran');
+
 Route::get('/login-staff', [LoginController::class, 'index'])->name('login');
 Route::post('/login-staff', [LoginController::class, 'store'])->name('login.store');
 
@@ -29,4 +34,25 @@ Route::post('/logout-staff', [LogoutController::class, 'logout'])->name('logout'
 Route::group(['middleware' => ['auth']], function () {
     // dashboard
     Route::get('/dashboard-staff', [IndexController::class, 'index'])->name('dashboard');
+
+    // dashboard indeks
+    Route::get('/dashboard-staff/indeks', [IndeksController::class, 'index'])->name('dashboard.indeks.index');
+    Route::post('/dashboard-staff/indeks', [IndeksController::class, 'store'])->name('dashboard.indeks.store');
+    Route::get('/dashboard-staff/indeks/{indeks}/edit', [IndeksController::class, 'edit'])->name('dashboard.indeks.edit');
+    Route::put('/dashboard-staff/indeks/{indeks}', [IndeksController::class, 'update'])->name('dashboard.indeks.update');
+    Route::delete('/dashboard-staff/indeks/{indeks}', [IndeksController::class, 'destroy'])->name('dashboard.indeks.destroy');
+
+    // dashboard kuisioner
+    Route::get('/dashboard-staff/kuisioner', [KuisionerController::class, 'index'])->name('dashboard.kuisioner.index');
+    Route::post('/dashboard-staff/kuisioner', [KuisionerController::class, 'store'])->name('dashboard.kuisioner.store');
+    Route::get('/dashboard-staff/kuisioner/{kuisioner}/edit', [KuisionerController::class, 'edit'])->name('dashboard.kuisioner.edit');
+    Route::put('/dashboard-staff/kuisioner/{kuisioner}', [KuisionerController::class, 'update'])->name('dashboard.kuisioner.update');
+    Route::delete('/dashboard-staff/kuisioner/{kuisioner}', [KuisionerController::class, 'destroy'])->name('dashboard.kuisioner.destroy');
+
+    // dashboard jawaban
+    Route::get('/dashboard-staff/jawaban', [JawabanController::class, 'index'])->name('dashboard.jawaban.index');
+    Route::post('/dashboard-staff/jawaban', [JawabanController::class, 'store'])->name('dashboard.jawaban.store');
+    Route::get('/dashboard-staff/jawaban/{jawaban}/edit', [JawabanController::class, 'edit'])->name('dashboard.jawaban.edit');
+    Route::put('/dashboard-staff/jawaban/{jawaban}', [JawabanController::class, 'update'])->name('dashboard.jawaban.update');
+    Route::delete('/dashboard-staff/jawaban/{jawaban}', [JawabanController::class, 'destroy'])->name('dashboard.jawaban.destroy');
 });

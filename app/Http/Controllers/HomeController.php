@@ -10,4 +10,9 @@ class HomeController extends Controller
     {
         return view('home.index');
     }
+
+    public function kritikSaran()
+    {
+        return view('home.kritik-saran');
+    }
 }

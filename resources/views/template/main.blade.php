@@ -69,8 +69,8 @@
                         <a class="nav-link" href="#">Beri Penilaian</a>
                     </li>
                     <li class="nav-item p-3">
-                        <a class="nav-link" href="#"><button type="button" class="btn btn-primary"><i
-                                    class="bi bi-chat-text"></i> Kritik &
+                        <a class="nav-link" href="{{ route('kritik-saran') }}"><button type="button"
+                                class="btn btn-primary"><i class="bi bi-chat-text"></i> Kritik &
                                 Saran</button>
                         </a>
                     </li>
