@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Bagian;
 
 class HomeController extends Controller
 {
@@ -13,6 +14,7 @@ class HomeController extends Controller
 
     public function kritikSaran()
     {
-        return view('home.kritik-saran');
+        $data_bagians = Bagian::all();
+        return view('home.kritik-saran', compact('data_bagians'));
     }
 }

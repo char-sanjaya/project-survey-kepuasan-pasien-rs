@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Dashboard\IndeksController;
 use App\Http\Controllers\Dashboard\KuisionerController;
 use App\Http\Controllers\Dashboard\JawabanController;
+use App\Http\Controllers\Dashboard\BagianController;
 
 
 /*
@@ -55,4 +56,11 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/dashboard-staff/jawaban/{jawaban}/edit', [JawabanController::class, 'edit'])->name('dashboard.jawaban.edit');
     Route::put('/dashboard-staff/jawaban/{jawaban}', [JawabanController::class, 'update'])->name('dashboard.jawaban.update');
     Route::delete('/dashboard-staff/jawaban/{jawaban}', [JawabanController::class, 'destroy'])->name('dashboard.jawaban.destroy');
+
+    // dashboard bagian
+    Route::get('/dashboard-staff/bagian', [BagianController::class, 'index'])->name('dashboard.bagian.index');
+    Route::post('/dashboard-staff/bagian', [BagianController::class, 'store'])->name('dashboard.bagian.store');
+    Route::get('/dashboard-staff/bagian/{bagian}/edit', [BagianController::class, 'edit'])->name('dashboard.bagian.edit');
+    Route::put('/dashboard-staff/bagian/{bagian}', [BagianController::class, 'update'])->name('dashboard.bagian.update');
+    Route::delete('/dashboard-staff/bagian/{bagian}', [BagianController::class, 'destroy'])->name('dashboard.bagian.destroy');
 });

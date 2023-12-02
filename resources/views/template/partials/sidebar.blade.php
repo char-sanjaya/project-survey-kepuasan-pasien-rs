@@ -50,6 +50,12 @@
             </a>
         </li>
         <li class="menu-item">
+            <a href="{{ route('dashboard.bagian.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bxs-dashboard "></i>
+                <div data-i18n="Basic">Bagian</div>
+            </a>
+        </li>
+        <li class="menu-item">
             <a href="cards-basic.html" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-user "></i>
                 <div data-i18n="Basic">Responden</div>
