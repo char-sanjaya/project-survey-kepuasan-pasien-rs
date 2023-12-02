@@ -19,4 +19,9 @@ class Indek extends Model
     {
         return $this->hasMany(Kuisioner::class);
     }
+
+    public function feedback()
+    {
+        return $this->hasMany(Feedback::class);
+    }
 }

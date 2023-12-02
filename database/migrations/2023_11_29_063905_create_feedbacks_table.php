@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('jenis_rawat');
             $table->foreignId('bagian_id')->constrained('bagians')->onDelete('cascade');
-            $table->string('indikator');
+            $table->foreignId('indek_id')->constrained('indeks')->onDelete('cascade');
             $table->string('saran_kritik');
             $table->timestamps();
         });

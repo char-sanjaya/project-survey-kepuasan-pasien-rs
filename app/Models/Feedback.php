@@ -15,7 +15,7 @@ class Feedback extends Model
         'name',
         'jenis_rawat',
         'bagian_id',
-        'indikator',
+        'indek_id',
         'saran_kritik',
 
     ];
@@ -23,5 +23,10 @@ class Feedback extends Model
     public function bagian()
     {
         return $this->belongsTo(Bagian::class);
+    }
+
+    public function indek()
+    {
+        return $this->belongsTo(Indek::class);
     }
 }

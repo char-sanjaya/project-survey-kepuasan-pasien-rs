@@ -8,42 +8,115 @@
             <span>
                 <h1>Kritik Dan Saran</h1>
             </span>
-            <form action="">
+            <form method="POST" action="{{ route('kritik-saran.store') }}">
+                @csrf
                 <div class="mb-3">
                     <label for="nama-lengkap" class="form-label">Nama Lengkap</label>
-                    <input type="text" class="form-control" id="nama-lengkap" placeholder="Nama Lengkap">
+                    <input type="text" class="form-control" name="nama_lengkap" id="nama-lengkap"
+                        placeholder="Nama Lengkap">
                 </div>
                 <div class="mb-3">
                     <label for="jenis-rawat" class="form-label">Jenis Rawat</label>
-                    <select class="form-select" aria-label="Default select example" id="jenis-rawat">
-                        <option selected>Pilih Jenis Rawat</option>
-                        <option value="1">Rawat Inap</option>
-                        <option value="2">Rawat Jalan</option>
+                    <select class="form-select" name="jenis_rawat" aria-label="Default select example" id="jenis-rawat">
+
+                        <option value="Rawat-Inap">Rawat Inap</option>
+                        <option value="Rawat-Jalan">Rawat Jalan</option>
                     </select>
                 </div>
                 <div class="mb-3">
                     <label for="bagian" class="form-label">Bagian</label>
-                    <select class="form-select" aria-label="Default select example" id="bagian">
-                        @foreach ($data_bagians as $item)
-                            <option value="{{ $item->id }}">{{ $item->name }}</option>
-                        @endforeach
+                    <select class="form-select" name="bagian" aria-label="Default select example" id="bagian">
+
                     </select>
                 </div>
                 <div class="mb-3">
                     <label for="indikator" class="form-label">Indikator</label>
-                    <select class="form-select" aria-label="Default select example" id="indikator">
-                        <option selected>Pilih Jenis Indikator</option>
-                        <option value="1">Keramahan Petugas</option>
-                        <option value="2">Kecepatan</option>
+                    <select class="form-select" name="indikator" aria-label="Default select example" id="indikator">
+                        @foreach ($data_indeks as $item)
+                            <option value="{{ $item->id }}">{{ $item->jenis }}</option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="mb-3">
                     <label for="exampleFormControlTextarea1" class="form-label">Saran dan Kritik</label>
-                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+                    <textarea class="form-control" name="saran_kritik" id="exampleFormControlTextarea1" rows="3"></textarea>
                 </div>
+                <button type="submit" class="btn btn-primary">Kirim</button>
             </form>
         </div>
 
     </div>
+
+    <script>
+        const firstSelect = document.getElementById('jenis-rawat');
+        const secondSelect = document.getElementById('bagian');
+
+        firstSelect.addEventListener('change', updateSecondSelectOptions);
+
+        function updateSecondSelectOptions() {
+            const selectedOption = firstSelect.selectedOptions[0].value;
+            const secondSelectOptions = secondSelect.options;
+
+            secondSelectOptions.length = 0;
+
+            if (selectedOption === 'Rawat-Inap') {
+                fetch('{{ route('api.rawatInap-bagian') }}')
+                    .then(response => response.json())
+                    .then(data => {
+                        // data is array
+
+                        if (Array.isArray(data)) {
+                            data.forEach(bagian => {
+                                const option = document.createElement('option');
+                                option.value = bagian.id;
+                                option.textContent = bagian.name;
+                                secondSelect.appendChild(option);
+                            });
+                        } // data is object
+                        else if (typeof data === 'object') {
+                            data.data.forEach(bagian => {
+                                const option = document.createElement('option');
+                                option.value = bagian.id;
+                                option.textContent = bagian.name;
+                                secondSelect.appendChild(option);
+                            });
+                        } else {
+                            // Handle the case when data is not an array or object
+                            console.error('Data is not an array or object');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching data:', error);
+                    });
+            } else if (selectedOption === 'Rawat-Jalan') {
+                fetch('{{ route('api.rawatJalan-bagian') }}')
+                    .then(response => response.json())
+                    .then(data => {
+                        if (Array.isArray(data)) {
+                            data.forEach(bagian => {
+                                const option = document.createElement('option');
+                                option.value = bagian.id;
+                                option.textContent = bagian.nama;
+                                secondSelect.appendChild(option);
+                            });
+                        } // data is object
+                        else if (typeof data === 'object') {
+                            data.data.forEach(bagian => {
+                                const option = document.createElement('option');
+                                option.value = bagian.id;
+                                option.textContent = bagian.name;
+                                secondSelect.appendChild(option);
+                            });
+                        } else {
+                            // Handle the case when data is not an array or object
+                            console.error('Data is not an array or object');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching data:', error);
+                    });
+            }
+        }
+    </script>
 
 @endsection

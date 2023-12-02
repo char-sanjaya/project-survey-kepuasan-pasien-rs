@@ -25,6 +25,10 @@ use App\Http\Controllers\Dashboard\BagianController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/kritik-saran', [HomeController::class, 'kritikSaran'])->name('kritik-saran');
+Route::post('/kritik-saran', [HomeController::class, 'kritikSaranStore'])->name('kritik-saran.store');
+Route::get('/kritik-saran/success', function () {
+    return view('home.kritik-saran-success');
+})->name('kritik-saran.success');
 
 Route::get('/login-staff', [LoginController::class, 'index'])->name('login');
 Route::post('/login-staff', [LoginController::class, 'store'])->name('login.store');
