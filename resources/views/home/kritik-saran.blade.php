@@ -12,12 +12,13 @@
                 @csrf
                 <div class="mb-3">
                     <label for="nama-lengkap" class="form-label">Nama Lengkap</label>
-                    <input type="text" class="form-control" name="nama_lengkap" id="nama-lengkap"
-                        placeholder="Nama Lengkap">
+                    <input type="text" class="form-control" name="nama_lengkap" id="nama-lengkap" placeholder="Nama Lengkap"
+                        required autofocus>
                 </div>
                 <div class="mb-3">
                     <label for="jenis-rawat" class="form-label">Jenis Rawat</label>
-                    <select class="form-select" name="jenis_rawat" aria-label="Default select example" id="jenis-rawat">
+                    <select class="form-select" name="jenis_rawat" required aria-label="Default select example"
+                        id="jenis-rawat">
 
                         <option value="Rawat-Inap">Rawat Inap</option>
                         <option value="Rawat-Jalan">Rawat Jalan</option>
@@ -25,13 +26,14 @@
                 </div>
                 <div class="mb-3">
                     <label for="bagian" class="form-label">Bagian</label>
-                    <select class="form-select" name="bagian" aria-label="Default select example" id="bagian">
+                    <select class="form-select" name="bagian" required aria-label="Default select example" id="bagian">
 
                     </select>
                 </div>
                 <div class="mb-3">
                     <label for="indikator" class="form-label">Indikator</label>
-                    <select class="form-select" name="indikator" aria-label="Default select example" id="indikator">
+                    <select class="form-select" name="indikator" required aria-label="Default select example"
+                        id="indikator">
                         @foreach ($data_indeks as $item)
                             <option value="{{ $item->id }}">{{ $item->jenis }}</option>
                         @endforeach
@@ -39,7 +41,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="exampleFormControlTextarea1" class="form-label">Saran dan Kritik</label>
-                    <textarea class="form-control" name="saran_kritik" id="exampleFormControlTextarea1" rows="3"></textarea>
+                    <textarea class="form-control" name="saran_kritik" required id="exampleFormControlTextarea1" rows="3"></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Kirim</button>
             </form>
