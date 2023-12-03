@@ -45,10 +45,6 @@ class HomeController extends Controller
 
     public function ApiRawatInapBagian()
     {
-        // cek apakah ada data bagian
-
-
-
         if (DB::table('bagians')->count() > 0) {
             // cek data yang ada kata kunci pendafataran, farmasi, kasir, ruangan
             // cek apakah ada data dengan kata kunci tersebut
@@ -76,9 +72,6 @@ class HomeController extends Controller
 
     public function ApiRawatJalanBagian()
     {
-
-
-
         if (DB::table('bagians')->count() > 0) {
             // cek data yang ada kata kunci pendafataran, farmasi, kasir, ruangan, IGD Laboratorium, Poli
             // cek apakah ada data dengan kata kunci tersebut
@@ -101,5 +94,36 @@ class HomeController extends Controller
                 'message' => 'Data bagian tidak ditemukan'
             ]);
         }
+    }
+
+    public function identitasKuisioner()
+    {
+        return view('home.identitas-kuisioner');
+    }
+
+    public function identitasKuisionerStore(Request $request)
+    {
+        $request->validate([
+            'nama_lengkap' => 'required',
+            'jenis_rawat' => 'required',
+            'bagian' => 'required',
+        ]);
+
+        $request->session()->put('nama_lengkap', $request->nama_lengkap);
+        $request->session()->put('jenis_rawat', $request->jenis_rawat);
+        $request->session()->put('bagian', $request->bagian);
+
+        return redirect()->route('kuisioner');
+    }
+
+    public function kuisioner()
+    {
+        if (Db::table('indeks')->count() > 0) {
+            $data_indeks = DB::table('indeks')->get();
+            return view('home.kuisioner', compact('data_indeks'));
+        } else {
+            return redirect()->route('home')->with('error', 'Data indeks tidak ditemukan');
+        }
+        return view('home.kuisioner', compact('data_indeks'));
     }
 }

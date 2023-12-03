@@ -46,6 +46,14 @@
                 font-size: 50px !important;
             }
         }
+
+        input[type=radio] {
+            display: none;
+        }
+
+        .selectable:has(input:checked) {
+            border: 2px solid green;
+        }
     </style>
 </head>
 
@@ -66,7 +74,7 @@
                         <a class="nav-link" href="#">Hasil</a>
                     </li>
                     <li class="nav-item p-3">
-                        <a class="nav-link" href="#">Beri Penilaian</a>
+                        <a class="nav-link" href="{{ route('identitas-kuisioner') }}">Beri Penilaian</a>
                     </li>
                     <li class="nav-item p-3">
                         <a class="nav-link" href="{{ route('kritik-saran') }}"><button type="button"
