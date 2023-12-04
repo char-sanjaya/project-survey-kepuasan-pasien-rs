@@ -17,6 +17,7 @@ class Feedback extends Model
         'bagian_id',
         'indek_id',
         'saran_kritik',
+        'status_laporan',
 
     ];
 

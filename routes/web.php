@@ -9,6 +9,8 @@ use App\Http\Controllers\Dashboard\IndeksController;
 use App\Http\Controllers\Dashboard\KuisionerController;
 use App\Http\Controllers\Dashboard\JawabanController;
 use App\Http\Controllers\Dashboard\BagianController;
+use App\Http\Controllers\Dashboard\KritikSaranController;
+use App\Http\Controllers\Dashboard\RespondenController;
 
 
 /*
@@ -45,6 +47,9 @@ Route::post('/login-staff', [LoginController::class, 'store'])->name('login.stor
 
 Route::post('/logout-staff', [LogoutController::class, 'logout'])->name('logout');
 
+Route::get('/kosong', function () {
+    return view('home.halaman-kosong');
+})->name('kosong');
 
 Route::group(['middleware' => ['auth']], function () {
     // dashboard
@@ -77,4 +82,17 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/dashboard-staff/bagian/{bagian}/edit', [BagianController::class, 'edit'])->name('dashboard.bagian.edit');
     Route::put('/dashboard-staff/bagian/{bagian}', [BagianController::class, 'update'])->name('dashboard.bagian.update');
     Route::delete('/dashboard-staff/bagian/{bagian}', [BagianController::class, 'destroy'])->name('dashboard.bagian.destroy');
+
+    // dashboard kritik-saran admin
+    Route::get('/dashboard-staff/kritik-saran/admin', [KritikSaranController::class, 'indexAdmin'])->name('dashboard.kritik-saran.index.admin');
+
+    // dashboard kritik-saran master
+    Route::get('/dashboard-staff/kritik-saran/master', [KritikSaranController::class, 'indexMaster'])->name('dashboard.kritik-saran.index.master');
+    Route::get('/dashboard-staff/kritik-saran/master/detail/{kritikSaran}', [KritikSaranController::class, 'detailKritikSaranMaster'])->name('dashboard.kritik-saran.detail.master');
+
+    Route::post('/dashboard-staff/kritik-saran/master/detail/{kritikSaran}', [KritikSaranController::class, 'storeStatus'])->name('dashboard.kritik-saran.store');
+
+    // dashboard responden
+    Route::get('/dashboard-staff/responden', [RespondenController::class, 'index'])->name('dashboard.responden.index');
+    Route::get('/dashboard-staff/responden/detail/{responden}', [RespondenController::class, 'detailResponden'])->name('dashboard.responden.detail');
 });

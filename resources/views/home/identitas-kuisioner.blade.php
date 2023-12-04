@@ -40,7 +40,8 @@
                     <select class="form-select" name="jenis_tanggungan" required aria-label="Default select example"
                         id="jenis-tanggungan">
                         <option value="BPJS">BPJS</option>
-                        <option value="Umum">Umum</option>
+                        <option value="Pribadi">Pribadi</option>
+                        <option value="Asuransi">Asuransi</option>
                     </select>
                 </div>
 

@@ -156,14 +156,20 @@ class HomeController extends Controller
 
     public function kuisioner($id, $user_id)
     {
+        // cek apakah kuisioner ada atau tidak
+        if (Kuisioner::all()->count() == 0) {
+            return redirect()->route('kosong')->with('error', 'Kuisioner tidak ditemukan / belum di inputkan');
+        } else {
+            if (Kuisioner::find($id) == null) {
+                return redirect()->route('kosong')->with('error', 'Kuisioner tidak ditemukan / belum di inputkan');
+            } else {
+                $data_kuisioner = Kuisioner::find($id);
+                $user_id = $user_id;
+                $jawabans = Jawaban::all();
 
-        $data_kuisioner = Kuisioner::find($id);
-
-
-        $user_id = $user_id;
-        $jawabans = Jawaban::all();
-
-        return view('home.kuisioner', compact('data_kuisioner', 'jawabans', 'user_id'));
+                return view('home.kuisioner', compact('data_kuisioner', 'jawabans', 'user_id'));
+            }
+        }
     }
 
     public function kuisionerStore(Request $request)

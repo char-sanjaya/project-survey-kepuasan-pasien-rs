@@ -9,7 +9,7 @@
             <div class="col text-center">
                 @if ($data_kuisioner != null)
                     <h1>Indeks: <span>{{ $data_kuisioner->indeks->jenis }}</span> </h1>
-                    <p>{{ $data_kuisioner->judul }}</p>
+                    <p class="fw-bold">{{ $data_kuisioner->judul }}</p>
                     <input type="hidden" id="data_kuisioner" value="{{ $data_kuisioner->id }}" name="data_kuisioner">
                     <input type="hidden" id="token" value="{{ csrf_token() }}" name="token">
                     <input type="hidden" id="user_id" value="{{ $user_id }}" name="user_id">

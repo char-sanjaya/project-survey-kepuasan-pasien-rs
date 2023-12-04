@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignId('bagian_id')->constrained('bagians')->onDelete('cascade');
             $table->foreignId('indek_id')->constrained('indeks')->onDelete('cascade');
             $table->string('saran_kritik');
+            $table->string('status_laporan')->default('belum ditanggapi');
             $table->timestamps();
         });
     }
