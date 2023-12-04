@@ -18,6 +18,8 @@ use App\Http\Controllers\HomeController;
 Route::get('/api-rawat-inap-bagian', [HomeController::class, 'ApiRawatInapBagian'])->name('api.rawatInap-bagian');
 Route::get('/api-rawat-jalan-bagian', [HomeController::class, 'ApiRawatJalanBagian'])->name('api.rawatJalan-bagian');
 
+
+Route::get('/kuisioner-api', [HomeController::class, 'kuisionerApi'])->name('kuisioner.api');
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });

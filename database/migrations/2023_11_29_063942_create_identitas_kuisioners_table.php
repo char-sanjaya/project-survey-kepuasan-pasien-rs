@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('jenis_rawat');
             $table->foreignId('bagian_id')->constrained('bagians')->onDelete('cascade');
             $table->string('jenis_tanggungan');
+            $table->string('selesai_kuisioner')->default('belum');
             $table->timestamps();
         });
     }

@@ -30,7 +30,7 @@
                                             <label for="nameBasic" class="form-label">Indeks</label>
                                             <select class="form-select" aria-label="Default select example"
                                                 name="indeks_id">
-                                                <option selected>Pilih Indeks</option>
+
                                                 @foreach ($data_indeks as $item)
                                                     <option value="{{ $item->id }}">{{ $item->jenis }}</option>
                                                 @endforeach

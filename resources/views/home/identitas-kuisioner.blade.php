@@ -8,7 +8,7 @@
             <span>
                 <h1>Identitas Pasien</h1>
             </span>
-            <form method="POST" action="{{ route('kritik-saran.store') }}">
+            <form method="POST" action="{{ route('identitas-kuisioner.store') }}">
                 @csrf
                 <div class="mb-3">
                     <label for="nama-lengkap" class="form-label">Nama Lengkap</label>

@@ -30,11 +30,15 @@ Route::get('/kritik-saran/success', function () {
     return view('home.kritik-saran-success');
 })->name('kritik-saran.success');
 
+
 Route::get('/identitas-kuisioner', [HomeController::class, 'identitasKuisioner'])->name('identitas-kuisioner');
 Route::post('/identitas-kuisioner', [HomeController::class, 'identitasKuisionerStore'])->name('identitas-kuisioner.store');
 
-Route::get('/kuisioner/{id}', [HomeController::class, 'kuisioner'])->name('kuisioner');
-Route::post('/kuisioner/{id}', [HomeController::class, 'kuisionerStore'])->name('kuisioner.store');
+Route::get('/kuisioner/{id}/{user_id}', [HomeController::class, 'kuisioner'])->name('kuisioner');
+Route::post('/kuisioner', [HomeController::class, 'kuisionerStore'])->name('kuisioner.store');
+Route::get('/kuisioner/success', function () {
+    return view('home.kuisioner-success');
+})->name('kuisioner.success');
 
 Route::get('/login-staff', [LoginController::class, 'index'])->name('login');
 Route::post('/login-staff', [LoginController::class, 'store'])->name('login.store');

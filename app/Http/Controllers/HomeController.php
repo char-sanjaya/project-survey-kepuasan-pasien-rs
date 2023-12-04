@@ -6,6 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\Bagian;
 use App\Models\Indek;
 use App\Models\Feedback;
+use App\Models\Kuisioner;
+use App\Models\IdentitasKuisioner;
+use App\Models\Jawaban;
+use App\Models\RespondenKuisioner;
 use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
@@ -105,25 +109,102 @@ class HomeController extends Controller
     {
         $request->validate([
             'nama_lengkap' => 'required',
+            'nomor_telepon' => 'required',
             'jenis_rawat' => 'required',
             'bagian' => 'required',
+            'jenis_tanggungan' => 'required',
         ]);
 
-        $request->session()->put('nama_lengkap', $request->nama_lengkap);
-        $request->session()->put('jenis_rawat', $request->jenis_rawat);
-        $request->session()->put('bagian', $request->bagian);
+        IdentitasKuisioner::create([
+            'nama_lengkap' => $request->nama_lengkap,
+            'no_telepon' => $request->nomor_telepon,
+            'jenis_rawat' => $request->jenis_rawat,
+            'bagian_id' => $request->bagian,
+            'jenis_tanggungan' => $request->jenis_tanggungan,
+        ]);
 
-        return redirect()->route('kuisioner');
+        $get_id = IdentitasKuisioner::where('nama_lengkap', $request->nama_lengkap)->get('id');
+        $data_kuisioner_pertama = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->first();
+
+
+        // store session identitas kuisioner
+        session([
+            'identitas_kuisioner_id' => $get_id[0]->id,
+        ]);
+
+
+        return redirect()->route('kuisioner', [$data_kuisioner_pertama->id, $get_id[0]->id])->with('success', 'Identitas kuisioner berhasil disimpan');
     }
 
-    public function kuisioner()
+    public function kuisionerApi()
     {
-        if (Db::table('indeks')->count() > 0) {
-            $data_indeks = DB::table('indeks')->get();
-            return view('home.kuisioner', compact('data_indeks'));
+        $data_kuisioner_id = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->get('id');
+
+
+        if ($data_kuisioner_id->count() > 0) {
+            return response()->json([
+                'status' => 'success',
+                'data' => $data_kuisioner_id
+            ]);
         } else {
-            return redirect()->route('home')->with('error', 'Data indeks tidak ditemukan');
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Data indeks tidak ditemukan'
+            ]);
         }
-        return view('home.kuisioner', compact('data_indeks'));
+    }
+
+    public function kuisioner($id, $user_id)
+    {
+
+        $data_kuisioner = Kuisioner::find($id);
+
+
+        $user_id = $user_id;
+        $jawabans = Jawaban::all();
+
+        return view('home.kuisioner', compact('data_kuisioner', 'jawabans', 'user_id'));
+    }
+
+    public function kuisionerStore(Request $request)
+    {
+        // cek apakah ada request is_last
+        if ($request->is_last == 'true') {
+            $request->validate([
+                'next_id' => 'required',
+                'identitas_kuisioner_id' => 'required',
+                'kuisioner_id' => 'required',
+                'jawaban_id' => 'required',
+            ]);
+
+            RespondenKuisioner::create([
+                'identitas_kuisioner_id' => $request->identitas_kuisioner_id,
+                'kuisioner_id' => $request->kuisioner_id,
+                'jawaban_id' => $request->jawaban_id,
+            ]);
+            // jika ada maka update selesai kuisioner menjadi true
+            $identitas_kuisioner = IdentitasKuisioner::find($request->user_id);
+            $identitas_kuisioner->selesai_kuisioner = true;
+            $identitas_kuisioner->save();
+
+            return redirect()->route('home')->with('success', 'Kuisioner berhasil disimpan');
+        } else {
+            $request->validate([
+                'next_id' => 'required',
+                'identitas_kuisioner_id' => 'required',
+                'kuisioner_id' => 'required',
+                'jawaban_id' => 'required',
+            ]);
+
+            RespondenKuisioner::create([
+                'identitas_kuisioner_id' => $request->identitas_kuisioner_id,
+                'kuisioner_id' => $request->kuisioner_id,
+                'jawaban_id' => $request->jawaban_id,
+            ]);
+
+
+
+            return redirect()->route('kuisioner', [$request->next_id, $request->identitas_kuisioner_id])->with('success', 'Kuisioner berhasil disimpan');
+        }
     }
 }

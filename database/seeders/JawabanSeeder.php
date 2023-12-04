@@ -17,18 +17,22 @@ class JawabanSeeder extends Seeder
             [
                 'id' => '1',
                 'name' => 'Sangat Memuaskan',
+                'icon' => 'bi-emoji-heart-eyes-fill',
             ],
             [
                 'id' => '2',
                 'name' => 'Memuaskan',
+                'icon' => 'bi-emoji-smile-fill',
             ],
             [
                 'id' => '3',
                 'name' => 'Cukup Memuaskan',
+                'icon' => 'bi-emoji-neutral-fill',
             ],
             [
                 'id' => '4',
                 'name' => 'Tidak Memuaskan',
+                'icon' => 'bi-emoji-angry-fill',
             ],
         ];
 
