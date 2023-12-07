@@ -84,13 +84,13 @@ Route::group(['middleware' => ['auth']], function () {
     Route::delete('/dashboard-staff/bagian/{bagian}', [BagianController::class, 'destroy'])->name('dashboard.bagian.destroy');
 
     // dashboard kritik-saran admin
-    Route::get('/dashboard-staff/kritik-saran/admin', [KritikSaranController::class, 'indexAdmin'])->name('dashboard.kritik-saran.index.admin');
+    Route::get('/dashboard-staff/laporan/admin', [KritikSaranController::class, 'indexAdmin'])->name('dashboard.kritik-saran.index.admin');
 
     // dashboard kritik-saran master
-    Route::get('/dashboard-staff/kritik-saran/master', [KritikSaranController::class, 'indexMaster'])->name('dashboard.kritik-saran.index.master');
-    Route::get('/dashboard-staff/kritik-saran/master/detail/{kritikSaran}', [KritikSaranController::class, 'detailKritikSaranMaster'])->name('dashboard.kritik-saran.detail.master');
+    Route::get('/dashboard-staff/laporan/master', [KritikSaranController::class, 'indexMaster'])->name('dashboard.kritik-saran.index.master');
+    Route::get('/dashboard-staff/laporan/master/detail/{kritikSaran}', [KritikSaranController::class, 'detailKritikSaranMaster'])->name('dashboard.kritik-saran.detail.master');
 
-    Route::post('/dashboard-staff/kritik-saran/master/detail/{kritikSaran}', [KritikSaranController::class, 'storeStatus'])->name('dashboard.kritik-saran.store');
+    Route::post('/dashboard-staff/laporan/master/detail/{kritikSaran}', [KritikSaranController::class, 'storeStatus'])->name('dashboard.kritik-saran.store');
 
     // dashboard responden
     Route::get('/dashboard-staff/responden', [RespondenController::class, 'index'])->name('dashboard.responden.index');

@@ -13,6 +13,7 @@ class Bagian extends Model
 
     protected $fillable = [
         'name',
+        'role',
     ];
 
     public function feedback()

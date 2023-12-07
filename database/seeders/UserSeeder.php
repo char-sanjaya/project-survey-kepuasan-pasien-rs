@@ -15,15 +15,39 @@ class UserSeeder extends Seeder
     {
         $user = [
             [
-                'name' => 'Admin',
-                'email' => 'admin@admin.com',
-                'role' => 'admin',
+                'name' => 'Admin Pendaftaran',
+                'email' => 'pendaftaran@rsqadr.com',
+                'role' => 'admin-pendaftaran',
                 'password' => bcrypt('12345678'),
             ],
             [
                 'name' => 'Super Admin',
-                'email' => 'superadmin@gmail.com',
+                'email' => 'superadmin@rsqadr.com',
                 'role' => 'superadmin',
+                'password' => bcrypt('12345678'),
+            ],
+            [
+                'name' => 'Admin Farmasi',
+                'email' => 'kasir@rsqdr.com',
+                'role' => 'admin-farmasi',
+                'password' => bcrypt('12345678'),
+            ],
+            [
+                'name' => 'Admin Poli',
+                'email' => 'poli@rsqadr.com',
+                'role' => 'admin-poli',
+                'password' => bcrypt('12345678'),
+            ],
+            [
+                'name' => 'Admin IGD Lab',
+                'email' => 'igd-Lab@rsqadr.com',
+                'role' => 'admin-igd-lab',
+                'password' => bcrypt('12345678'),
+            ],
+            [
+                'name' => 'Admin Ruangan',
+                'email' => 'ruangan@rsqadr.com',
+                'role' => 'admin-ruangan',
                 'password' => bcrypt('12345678'),
             ],
 

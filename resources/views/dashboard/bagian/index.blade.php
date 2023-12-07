@@ -7,6 +7,7 @@
         <div class="row">
             <div class="col-12">
                 <h1>Bagian</h1>
+
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#basicModal">
                     New Data
                 </button>
@@ -26,9 +27,7 @@
                                             <label for="namaBagian" class="form-label">Nama Bagian</label>
                                             <input type="text" id="namaBagian" class="form-control" name="name">
                                         </div>
-
                                 </div>
-
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">

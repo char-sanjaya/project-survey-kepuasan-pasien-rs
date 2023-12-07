@@ -6,7 +6,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-12 mt-3">
-                <h1>Kritik Dan Saran </h1>
+                <h1> Laporan {{ Auth::user()->name }} </h1>
                 <div class="card mt-3">
                     <div class="table-responsive text-nowrap">
                         <table class="table">
@@ -28,6 +28,7 @@
                                         <td>
                                             <strong>{{ $data->saran_kritik }}</strong>
                                         </td>
+
                                         <td>
                                             <h1 class="fw-bold">
                                                 <i class='bx bx-check' style="font-size: 30px;"></i>

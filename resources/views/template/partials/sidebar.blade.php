@@ -67,19 +67,21 @@
                 <div data-i18n="Basic">Jawaban</div>
             </a>
         </li>
-        <li
-            class="menu-item {{ Route::currentRouteName() == 'dashboard.bagian.index' ||
-            Route::currentRouteName() == 'dashboard.bagian.create' ||
-            Route::currentRouteName() == 'dashboard.bagian.edit' ||
-            Route::currentRouteName() == 'dashboard.bagian.show'
-                ? 'active'
-                : '' }}
-        ">
-            <a href="{{ route('dashboard.bagian.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bxs-dashboard "></i>
-                <div data-i18n="Basic">Bagian</div>
-            </a>
-        </li>
+        @if (Auth::user()->role == 'superadmin')
+            <li
+                class="menu-item {{ Route::currentRouteName() == 'dashboard.bagian.index' ||
+                Route::currentRouteName() == 'dashboard.bagian.create' ||
+                Route::currentRouteName() == 'dashboard.bagian.edit' ||
+                Route::currentRouteName() == 'dashboard.bagian.show'
+                    ? 'active'
+                    : '' }}">
+                <a href="{{ route('dashboard.bagian.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bxs-dashboard "></i>
+                    <div data-i18n="Basic">Bagian</div>
+                </a>
+            </li>
+        @endif
+
         <li
             class="menu-item {{ Route::currentRouteName() == 'dashboard.responden.index' ||
             Route::currentRouteName() == 'dashboard.responden.create' ||
@@ -93,12 +95,7 @@
                 <div data-i18n="Basic">Responden</div>
             </a>
         </li>
-        <li class="menu-item">
-            <a href="cards-basic.html" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-file "></i>
-                <div data-i18n="Basic">Laporan</div>
-            </a>
-        </li>
+
         <li
             class="menu-item {{ Route::currentRouteName() == 'dashboard.kritik-saran.index.admin' ||
             Route::currentRouteName() == 'dashboard.kritik-saran.index.master' ||
@@ -106,10 +103,10 @@
                 ? 'active'
                 : '' }}
         ">
-            <a href="{{ Auth::user()->role == 'admin' ? route('dashboard.kritik-saran.index.admin') : route('dashboard.kritik-saran.index.master') }}"
+            <a href="{{ Auth::user()->role == 'superadmin' ? route('dashboard.kritik-saran.index.master') : route('dashboard.kritik-saran.index.admin') }}"
                 class="menu-link">
-                <i class="menu-icon tf-icons bx bx-envelope "></i>
-                <div data-i18n="Basic">Kritik & Saran</div>
+                <i class="menu-icon tf-icons bx bx-file "></i>
+                <div data-i18n="Basic">Laporan</div>
             </a>
         </li>
 

@@ -5,13 +5,19 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Feedback;
+use App\Models\Bagian;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class KritikSaranController extends Controller
 {
     public function indexAdmin()
     {
-        $datas = Feedback::orderBy('created_at', 'desc')->get();
+        $bagian_id = DB::table('bagians')->where('role', Auth::user()->role)->value('id');
+
+        $datas = Feedback::where('bagian_id', $bagian_id)->orderBy('created_at', 'desc')->get();
+
+
         return view('dashboard.kritik-saran.admin', compact('datas'));
     }
 
