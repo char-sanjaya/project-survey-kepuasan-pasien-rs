@@ -11,6 +11,7 @@ use App\Models\IdentitasKuisioner;
 use App\Models\Jawaban;
 use App\Models\RespondenKuisioner;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class HomeController extends Controller
 {
@@ -28,6 +29,14 @@ class HomeController extends Controller
 
     public function kritikSaranStore(Request $request)
     {
+        $dt = new Carbon();
+        $dt->TimeZone('Asia/Jakarta');
+        $time_now = $dt->toDateTimeString();
+        // get day month year from time stamp
+        $day_now = date('d', strtotime($time_now));
+        $month_now = date('m', strtotime($time_now));
+        $year_now = date('Y', strtotime($time_now));
+
         $request->validate([
             'nama_lengkap' => 'required',
             'jenis_rawat' => 'required',
@@ -42,6 +51,8 @@ class HomeController extends Controller
             'saran_kritik' => $request->saran_kritik,
             'bagian_id' => $request->bagian,
             'indek_id' => $request->indikator,
+            'created_at' => $time_now,
+            'updated_at' => $time_now,
         ]);
 
         return redirect()->route('kritik-saran.success')->with('success', 'Kritik dan saran berhasil dikirim');
@@ -107,6 +118,14 @@ class HomeController extends Controller
 
     public function identitasKuisionerStore(Request $request)
     {
+        $dt = new Carbon();
+        $dt->TimeZone('Asia/Jakarta');
+        $time_now = $dt->toDateTimeString();
+        // get day month year from time stamp
+        $day_now = date('d', strtotime($time_now));
+        $month_now = date('m', strtotime($time_now));
+        $year_now = date('Y', strtotime($time_now));
+
         $request->validate([
             'nama_lengkap' => 'required',
             'nomor_telepon' => 'required',
@@ -121,6 +140,8 @@ class HomeController extends Controller
             'jenis_rawat' => $request->jenis_rawat,
             'bagian_id' => $request->bagian,
             'jenis_tanggungan' => $request->jenis_tanggungan,
+            'created_at' => $time_now,
+            'updated_at' => $time_now,
         ]);
 
         $get_id = IdentitasKuisioner::where('nama_lengkap', $request->nama_lengkap)->get('id');
@@ -174,6 +195,14 @@ class HomeController extends Controller
 
     public function kuisionerStore(Request $request)
     {
+        $dt = new Carbon();
+        $dt->TimeZone('Asia/Jakarta');
+        $time_now = $dt->toDateTimeString();
+        // get day month year from time stamp
+        $day_now = date('d', strtotime($time_now));
+        $month_now = date('m', strtotime($time_now));
+        $year_now = date('Y', strtotime($time_now));
+
         // cek apakah ada request is_last
         if ($request->is_last == 'true') {
             $request->validate([
@@ -187,6 +216,8 @@ class HomeController extends Controller
                 'identitas_kuisioner_id' => $request->identitas_kuisioner_id,
                 'kuisioner_id' => $request->kuisioner_id,
                 'jawaban_id' => $request->jawaban_id,
+                'created_at' => $time_now,
+                'updated_at' => $time_now,
             ]);
             // jika ada maka update selesai kuisioner menjadi true
             $identitas_kuisioner = IdentitasKuisioner::find($request->user_id);

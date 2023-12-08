@@ -17,7 +17,10 @@ class IdentitasKuisioner extends Model
         'jenis_rawat',
         'bagian_id',
         'jenis_tanggungan',
-        'selesai_kuisioner'
+        'selesai_kuisioner',
+        'created_at',
+        'updated_at',
+
     ];
 
     public function bagian()

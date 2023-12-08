@@ -18,6 +18,8 @@ class Feedback extends Model
         'indek_id',
         'saran_kritik',
         'status_laporan',
+        'created_at',
+        'updated_at',
 
     ];
 

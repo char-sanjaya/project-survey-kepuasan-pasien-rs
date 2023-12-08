@@ -21,6 +21,9 @@ class IndexController extends Controller
         $month = date('m');
         $year = date('Y');
 
+
+
+
         $sangat_memuaskan_id = DB::table('jawabans')->where('name', 'Sangat Memuaskan')->value('id');
         $memuaskan_id = DB::table('jawabans')->where('name', 'Memuaskan')->value('id');
         $kurang_memuaskan_id = DB::table('jawabans')->where('name', 'Cukup Memuaskan')->value('id');
@@ -54,6 +57,18 @@ class IndexController extends Controller
             $tidak_memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $tidak_memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
             $tanggal[$i] = $i;
         }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
