@@ -15,7 +15,6 @@ class IdentitasKuisioner extends Model
         'nama_lengkap',
         'no_telepon',
         'jenis_rawat',
-        'bagian_id',
         'jenis_tanggungan',
         'selesai_kuisioner',
         'created_at',

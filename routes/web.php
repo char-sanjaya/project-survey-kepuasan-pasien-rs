@@ -36,7 +36,7 @@ Route::get('/kritik-saran/success', function () {
 Route::get('/identitas-kuisioner', [HomeController::class, 'identitasKuisioner'])->name('identitas-kuisioner');
 Route::post('/identitas-kuisioner', [HomeController::class, 'identitasKuisionerStore'])->name('identitas-kuisioner.store');
 
-Route::get('/kuisioner/{id}/{user_id}', [HomeController::class, 'kuisioner'])->name('kuisioner');
+Route::get('/kuisioner/{id}/{user_id}/{current_index}', [HomeController::class, 'kuisioner'])->name('kuisioner');
 Route::post('/kuisioner', [HomeController::class, 'kuisionerStore'])->name('kuisioner.store');
 Route::get('/kuisioner/success', function () {
     return view('home.kuisioner-success');

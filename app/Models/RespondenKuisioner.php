@@ -15,6 +15,8 @@ class RespondenKuisioner extends Model
         'identitas_kuisioner_id',
         'kuisioner_id',
         'jawaban_id',
+        'bagian',
+        'skor',
         'created_at',
         'updated_at',
     ];

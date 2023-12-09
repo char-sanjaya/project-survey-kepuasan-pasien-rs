@@ -130,7 +130,6 @@ class HomeController extends Controller
             'nama_lengkap' => 'required',
             'nomor_telepon' => 'required',
             'jenis_rawat' => 'required',
-            'bagian' => 'required',
             'jenis_tanggungan' => 'required',
         ]);
 
@@ -138,7 +137,6 @@ class HomeController extends Controller
             'nama_lengkap' => $request->nama_lengkap,
             'no_telepon' => $request->nomor_telepon,
             'jenis_rawat' => $request->jenis_rawat,
-            'bagian_id' => $request->bagian,
             'jenis_tanggungan' => $request->jenis_tanggungan,
             'created_at' => $time_now,
             'updated_at' => $time_now,
@@ -153,12 +151,15 @@ class HomeController extends Controller
             'identitas_kuisioner_id' => $get_id[0]->id,
         ]);
 
+        $current_index = 0;
 
-        return redirect()->route('kuisioner', [$data_kuisioner_pertama->id, $get_id[0]->id])->with('success', 'Identitas kuisioner berhasil disimpan');
+        return redirect()->route('kuisioner', [$data_kuisioner_pertama->id, $get_id[0]->id, $current_index])->with('success', 'Identitas kuisioner berhasil disimpan');
     }
 
     public function kuisionerApi()
     {
+
+
         $data_kuisioner_id = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->get('id');
 
 
@@ -175,7 +176,7 @@ class HomeController extends Controller
         }
     }
 
-    public function kuisioner($id, $user_id)
+    public function kuisioner($id, $user_id, $current_index)
     {
         // cek apakah kuisioner ada atau tidak
         if (Kuisioner::all()->count() == 0) {
@@ -184,11 +185,20 @@ class HomeController extends Controller
             if (Kuisioner::find($id) == null) {
                 return redirect()->route('kosong')->with('error', 'Kuisioner tidak ditemukan / belum di inputkan');
             } else {
-                $data_kuisioner = Kuisioner::find($id);
-                $user_id = $user_id;
-                $jawabans = Jawaban::all();
+                if (IdentitasKuisioner::find($user_id) == null) {
+                    return redirect()->route('kosong')->with('error', 'Identitas kuisioner tidak ditemukan / belum di inputkan');
+                } else {
+                    if (IdentitasKuisioner::find($user_id)->selesai_kuisioner == 'selesai') {
+                        return redirect()->route('kuisioner.success')->with('error', 'Kuisioner sudah selesai di isi, silahkan isi kuisioner dengan identitas yang berbeda. Terima kasih');
+                    } else {
+                        $data_kuisioner = Kuisioner::find($id);
+                        $user_id = $user_id;
+                        $current_index = $current_index;
+                        $jawabans = Jawaban::all();
 
-                return view('home.kuisioner', compact('data_kuisioner', 'jawabans', 'user_id'));
+                        return view('home.kuisioner', compact('data_kuisioner', 'jawabans', 'user_id', 'current_index'));
+                    }
+                }
             }
         }
     }
@@ -203,45 +213,63 @@ class HomeController extends Controller
         $month_now = date('m', strtotime($time_now));
         $year_now = date('Y', strtotime($time_now));
 
-        // cek apakah ada request is_last
-        if ($request->is_last == 'true') {
-            $request->validate([
-                'next_id' => 'required',
-                'identitas_kuisioner_id' => 'required',
-                'kuisioner_id' => 'required',
-                'jawaban_id' => 'required',
-            ]);
-
-            RespondenKuisioner::create([
-                'identitas_kuisioner_id' => $request->identitas_kuisioner_id,
-                'kuisioner_id' => $request->kuisioner_id,
-                'jawaban_id' => $request->jawaban_id,
-                'created_at' => $time_now,
-                'updated_at' => $time_now,
-            ]);
-            // jika ada maka update selesai kuisioner menjadi true
-            $identitas_kuisioner = IdentitasKuisioner::find($request->user_id);
-            $identitas_kuisioner->selesai_kuisioner = true;
-            $identitas_kuisioner->save();
-
-            return redirect()->route('home')->with('success', 'Kuisioner berhasil disimpan');
+        if (IdentitasKuisioner::find($request->identitas_kuisioner_id)->selesai_kuisioner == 'selesai') {
+            return redirect()->route('kuisioner.success')->with('error', 'Kuisioner sudah selesai di isi, silahkan isi kuisioner dengan identitas yang berbeda. Terima kasih');
         } else {
-            $request->validate([
-                'next_id' => 'required',
-                'identitas_kuisioner_id' => 'required',
-                'kuisioner_id' => 'required',
-                'jawaban_id' => 'required',
-            ]);
+            if (RespondenKuisioner::where('kuisioner_id', $request->kuisioner_id)->where('identitas_kuisioner_id', $request->identitas_kuisioner_id)->count() > 0) {
+                return redirect()->route('kuisioner', [
+                    'id' => $request->kuisioner_id + 1,
+                    'user_id' => $request->identitas_kuisioner_id,
+                    'current_index' => $request->current_index + 1
+                ])->with('error', 'Kuisioner sebelumnya sudah di isi tidak dapat di edit, silahkan isi kuisioner selanjutnya');
+            } else {
+                $id_kuisioner = [];
+                $data_kuisioner_id = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->get('id');
 
-            RespondenKuisioner::create([
-                'identitas_kuisioner_id' => $request->identitas_kuisioner_id,
-                'kuisioner_id' => $request->kuisioner_id,
-                'jawaban_id' => $request->jawaban_id,
-            ]);
+                foreach ($data_kuisioner_id as $key => $value) {
+                    array_push($id_kuisioner, $value->id);
+                }
+
+                $request->validate([
+                    'identitas_kuisioner_id' => 'required',
+                    'kuisioner_id' => 'required',
+                    'jawaban_id' => 'required',
+                    'bagian' => 'required',
+                ]);
+
+                $skor = Jawaban::find($request->jawaban_id)->skor;
+
+                $current_index = $request->has('current_index') ? $request->input('current_index') : 0;
 
 
+                // Inserting data into the database using $i for the current index
+                RespondenKuisioner::create([
+                    'identitas_kuisioner_id' => $request->identitas_kuisioner_id,
+                    'kuisioner_id' => $id_kuisioner[$current_index],
+                    'jawaban_id' => $request->jawaban_id,
+                    'bagian' => $request->bagian,
+                    'skor' => $skor,
+                    'created_at' => $time_now,
+                    'updated_at' => $time_now,
+                ]);
 
-            return redirect()->route('kuisioner', [$request->next_id, $request->identitas_kuisioner_id])->with('success', 'Kuisioner berhasil disimpan');
+                $panjang_id_kuisioner = count($id_kuisioner);
+
+                $current_index++;
+
+                if ($current_index < $panjang_id_kuisioner) {
+                    return redirect()->route('kuisioner', [
+                        'id' => $id_kuisioner[$current_index],
+                        'user_id' => $request->identitas_kuisioner_id,
+                        'current_index' => $current_index
+                    ])->with('success', 'Kuisioner berhasil disimpan');
+                } else {
+                    $identitas_kuisioner = IdentitasKuisioner::find($request->identitas_kuisioner_id);
+                    $identitas_kuisioner->selesai_kuisioner = 'selesai';
+                    $identitas_kuisioner->save();
+                    return redirect()->route('kuisioner.success')->with('success', 'Kuisioner berhasil disimpan');
+                }
+            }
         }
     }
 }

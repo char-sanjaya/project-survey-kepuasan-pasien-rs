@@ -12,7 +12,7 @@
 <body>
 
     <div class="row text-center d-flex justify-content-center">
-        <div class="col">
+        <div class="col mt-3">
             @if (session('error'))
                 <div class="alert alert-danger">
                     {{ session('error') }}

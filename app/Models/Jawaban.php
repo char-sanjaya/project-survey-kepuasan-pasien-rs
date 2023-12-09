@@ -14,6 +14,7 @@ class Jawaban extends Model
     protected $fillable = [
         'name',
         'icon',
+        'skor',
     ];
 
     public function responden_kuisioner()

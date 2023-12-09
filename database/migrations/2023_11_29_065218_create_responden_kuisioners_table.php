@@ -16,6 +16,8 @@ return new class extends Migration
             $table->foreignId('identitas_kuisioner_id')->constrained('identitas_kuisioners')->onDelete('cascade');
             $table->foreignId('kuisioner_id')->constrained('kuisioners')->onDelete('cascade');
             $table->foreignId('jawaban_id')->constrained('jawabans')->onDelete('cascade');
+            $table->string('bagian');
+            $table->string('skor');
             $table->timestamps();
         });
     }

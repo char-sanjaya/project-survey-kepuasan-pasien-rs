@@ -16,23 +16,27 @@ class JawabanSeeder extends Seeder
         $jawaban = [
             [
                 'id' => '1',
-                'name' => 'Sangat Memuaskan',
+                'name' => 'Sangat Baik',
                 'icon' => 'bi-emoji-heart-eyes-fill',
+                'skor' => '4',
             ],
             [
                 'id' => '2',
-                'name' => 'Memuaskan',
+                'name' => 'Baik',
                 'icon' => 'bi-emoji-smile-fill',
+                'skor' => '3',
             ],
             [
                 'id' => '3',
-                'name' => 'Cukup Memuaskan',
+                'name' => 'Kurang',
                 'icon' => 'bi-emoji-neutral-fill',
+                'skor' => '2',
             ],
             [
                 'id' => '4',
-                'name' => 'Tidak Memuaskan',
+                'name' => 'Buruk',
                 'icon' => 'bi-emoji-angry-fill',
+                'skor' => '1',
             ],
         ];
 
