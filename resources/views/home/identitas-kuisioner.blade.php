@@ -18,7 +18,7 @@
                 <div class="mb-3">
                     <label for="nomor-telepon" class="form-label">Nomor Telepon</label>
                     <input type="number" min="0" class="form-control" name="nomor_telepon" id="nomor-telepon"
-                        placeholder="Nama Lengkap" required autofocus>
+                        placeholder="Nomor Telepon" required autofocus>
                 </div>
                 <div class="mb-3">
                     <label for="jenis-rawat" class="form-label">Jenis Rawat</label>

@@ -213,22 +213,24 @@ class HomeController extends Controller
         $month_now = date('m', strtotime($time_now));
         $year_now = date('Y', strtotime($time_now));
 
+        $current_index = $request->has('current_index') ? $request->input('current_index') : 0;
+        $id_kuisioner = [];
+        $data_kuisioner_id = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->get('id');
+        foreach ($data_kuisioner_id as $key => $value) {
+            array_push($id_kuisioner, $value->id);
+        }
+
         if (IdentitasKuisioner::find($request->identitas_kuisioner_id)->selesai_kuisioner == 'selesai') {
             return redirect()->route('kuisioner.success')->with('error', 'Kuisioner sudah selesai di isi, silahkan isi kuisioner dengan identitas yang berbeda. Terima kasih');
         } else {
-            if (RespondenKuisioner::where('kuisioner_id', $request->kuisioner_id)->where('identitas_kuisioner_id', $request->identitas_kuisioner_id)->count() > 0) {
+            // cek apakah kuisioner_id sudah di isi atau belum dengan identitas kuisioner_id sekarang
+            if (RespondenKuisioner::where('kuisioner_id', $id_kuisioner[$current_index])->where('identitas_kuisioner_id', $request->identitas_kuisioner_id)->count() > 0) {
                 return redirect()->route('kuisioner', [
-                    'id' => $request->kuisioner_id + 1,
+                    'id' => $id_kuisioner[$current_index + 1],
                     'user_id' => $request->identitas_kuisioner_id,
-                    'current_index' => $request->current_index + 1
-                ])->with('error', 'Kuisioner sebelumnya sudah di isi tidak dapat di edit, silahkan isi kuisioner selanjutnya');
+                    'current_index' => $current_index + 1
+                ])->with('error', 'Kuisioner sebelumnya tidak dapat diubah, Mohon dilanjutkan. Terima kasih');
             } else {
-                $id_kuisioner = [];
-                $data_kuisioner_id = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->get('id');
-
-                foreach ($data_kuisioner_id as $key => $value) {
-                    array_push($id_kuisioner, $value->id);
-                }
 
                 $request->validate([
                     'identitas_kuisioner_id' => 'required',
@@ -238,9 +240,6 @@ class HomeController extends Controller
                 ]);
 
                 $skor = Jawaban::find($request->jawaban_id)->skor;
-
-                $current_index = $request->has('current_index') ? $request->input('current_index') : 0;
-
 
                 // Inserting data into the database using $i for the current index
                 RespondenKuisioner::create([
@@ -266,6 +265,8 @@ class HomeController extends Controller
                 } else {
                     $identitas_kuisioner = IdentitasKuisioner::find($request->identitas_kuisioner_id);
                     $identitas_kuisioner->selesai_kuisioner = 'selesai';
+                    $updated_at = $time_now;
+                    $identitas_kuisioner->updated_at = $updated_at;
                     $identitas_kuisioner->save();
                     return redirect()->route('kuisioner.success')->with('success', 'Kuisioner berhasil disimpan');
                 }
