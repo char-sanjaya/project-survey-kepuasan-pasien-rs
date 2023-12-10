@@ -4,16 +4,22 @@
 
 @section('content-front')
     <div class="row">
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Error!</strong> {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
         <div class="col">
             <span>
-                <h1>Identitas Pasien</h1>
+                <h1 class="mt-2">Identitas Pasien</h1>
             </span>
             <form method="POST" action="{{ route('identitas-kuisioner.store') }}">
                 @csrf
                 <div class="mb-3">
                     <label for="nama-lengkap" class="form-label">Nama Lengkap</label>
-                    <input type="text" class="form-control" name="nama_lengkap" id="nama-lengkap" placeholder="Nama Lengkap"
-                        required autofocus>
+                    <input type="text" class="form-control" name="nama_lengkap" id="nama-lengkap"
+                        placeholder="Nama Lengkap" required autofocus>
                 </div>
                 <div class="mb-3">
                     <label for="nomor-telepon" class="form-label">Nomor Telepon</label>
@@ -40,7 +46,7 @@
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Lanjut</button>
+                <button type="submit" class="btn btn-success">Lanjut <i class="bi bi-arrow-right-circle"></i></button>
             </form>
         </div>
 

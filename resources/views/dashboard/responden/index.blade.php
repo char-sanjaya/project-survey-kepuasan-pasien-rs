@@ -16,7 +16,6 @@
                                     <th>Nama Lengkap</th>
                                     <th>Nomor Telepon</th>
                                     <th>Jenis Rawat</th>
-                                    <th>Bagian</th>
                                     <th>Jenis Tanggungan</th>
                                     <th>Opsi</th>
                                 </tr>
@@ -34,9 +33,7 @@
                                         <td>
                                             <strong>{{ $data->jenis_rawat }}</strong>
                                         </td>
-                                        <td>
-                                            <strong>{{ $data->bagian->name }}</strong>
-                                        </td>
+
                                         <td>
                                             <strong>{{ $data->jenis_tanggungan }}</strong>
                                         </td>

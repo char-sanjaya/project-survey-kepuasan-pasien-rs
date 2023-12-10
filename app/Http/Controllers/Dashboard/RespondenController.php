@@ -13,14 +13,14 @@ class RespondenController extends Controller
 {
     public function index()
     {
-        if (Auth::user()->role == 'superadmin') {
-            $datas = IdentitasKuisioner::orderBy('created_at', 'desc')->get();
-            return view('dashboard.responden.index', compact('datas'));
-        } else {
-            $bagian_id = DB::table('bagians')->where('role', Auth::user()->role)->value('id');
-            $datas = IdentitasKuisioner::where('bagian_id', $bagian_id)->orderBy('created_at', 'desc')->get();
-            return view('dashboard.responden.index', compact('datas'));
-        }
+        // ambil semua data responden tanpa filter sudah selesai atau belum
+        // $datas = IdentitasKuisioner::orderBy('created_at', 'desc')->get();
+
+        // ambil semua data responden dengan filter sudah selesai
+        $datas = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->orderBy('created_at', 'desc')->get();
+
+
+        return view('dashboard.responden.index', compact('datas'));
     }
 
     public function detailResponden($id)

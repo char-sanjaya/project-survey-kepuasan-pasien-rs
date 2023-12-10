@@ -26,25 +26,78 @@
             background-position: center;
         }
 
+        .elips {
+            background-image: url({{ asset('assets/img/elips.png') }});
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center;
+            width: 200px;
+            height: 450px;
+        }
+
+        .text-position {
+            font-family: 'Jomhuria', cursive;
+            padding: 10px;
+            margin-top: 90px;
+            color: white;
+        }
+
+        .judul {
+            font-size: 80px;
+        }
+
+        .tagline {
+            font-size: 25px;
+        }
+
+        .about {
+            font-family: 'Jomhuria', cursive;
+        }
+
+        .about-header {
+            font-size: 50px;
+            background-image: linear-gradient(to right, rgb(160, 207, 138), rgb(255, 255, 255));
+        }
+
+        .about-tagline {
+            font-size: 30px;
+        }
+
         .emot {
             color: #9e33cf;
+        }
+
+        .contact {
+            background-color: #97d47f8f;
         }
 
         .bg-custom {
             background-color: #0d6efd;
             /* For browsers that do not support gradients */
-            background-image: linear-gradient(#0d6efd, #81a8e2);
+            background-image: linear-gradient(#5af31d, #afbcf7);
+        }
+
+        .saran-kritik {
+            background-color: #719A5E;
         }
 
         @media (max-width: 768px) {
             .tentang {
                 font-size: 40px !important;
             }
+
+            .about-tagline {
+                font-size: 25px;
+            }
         }
 
         @media (max-width: 576px) {
             .tentang {
                 font-size: 50px !important;
+            }
+
+            .about-tagline {
+                font-size: 20px;
             }
         }
 
@@ -59,9 +112,12 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary"
+        style="border-bottom-style: solid; border-bottom-color: #06811A">
         <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="{{ route('home') }}">Indeks Kepuasan Pasien RS Qadr</a>
+            <a class="navbar-brand fw-bold" href="{{ route('home') }}">
+                <img src="{{ asset('assets/img/logo.png') }}" alt="" width="50" class="d-inline-block ">
+                AKSI RSQ</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -69,19 +125,13 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav text-center ms-auto">
                     <li class="nav-item p-3 ">
-                        <a class="nav-link active" aria-current="page" href="#">Indeks</a>
+                        <a class="nav-link fw-bold active" aria-current="page" href="{{ route('home') }}">Home</a>
                     </li>
                     <li class="nav-item p-3">
-                        <a class="nav-link" href="#">Hasil</a>
+                        <a class="nav-link fw-bold" href="#about">About Us</a>
                     </li>
                     <li class="nav-item p-3">
-                        <a class="nav-link" href="{{ route('identitas-kuisioner') }}">Beri Penilaian</a>
-                    </li>
-                    <li class="nav-item p-3">
-                        <a class="nav-link" href="{{ route('kritik-saran') }}"><button type="button"
-                                class="btn btn-primary"><i class="bi bi-chat-text"></i> Kritik &
-                                Saran</button>
-                        </a>
+                        <a class="nav-link fw-bold" href="{{ route('kritik-saran') }}">Saran & Kritik</a>
                     </li>
 
                 </ul>
@@ -91,9 +141,9 @@
     <div class="container">
         @yield('content-front')
     </div>
-    <footer class="py-3 bg-dark my-4">
+    <footer class="py-3 bg-ligth my-4">
 
-        <p class="text-center text-white ">© Aplikasi kepuasan pasien RS Qadr. All Right Reserved</p>
+        <p class="text-center text-dark fw-bold ">© Aplikasi kepuasan pasien RS Qadr. All Right Reserved</p>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">

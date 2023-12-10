@@ -126,40 +126,42 @@ class HomeController extends Controller
         $month_now = date('m', strtotime($time_now));
         $year_now = date('Y', strtotime($time_now));
 
-        $request->validate([
-            'nama_lengkap' => 'required',
-            'nomor_telepon' => 'required',
-            'jenis_rawat' => 'required',
-            'jenis_tanggungan' => 'required',
-        ]);
 
-        IdentitasKuisioner::create([
-            'nama_lengkap' => $request->nama_lengkap,
-            'no_telepon' => $request->nomor_telepon,
-            'jenis_rawat' => $request->jenis_rawat,
-            'jenis_tanggungan' => $request->jenis_tanggungan,
-            'created_at' => $time_now,
-            'updated_at' => $time_now,
-        ]);
+        // cek apakah nomor telepon sudah ada atau belum
+        if (IdentitasKuisioner::where('no_telepon', $request->nomor_telepon)->count() > 0) {
+            return redirect()->route('kuisioner.success')->with('error', 'Nomor telepon sudah terdaftar, silahkan isi kuisioner dengan nomor telepon yang berbeda. Terima kasih');
+        } else {
+            $request->validate([
+                'nama_lengkap' => 'required',
+                'nomor_telepon' => 'required',
+                'jenis_rawat' => 'required',
+                'jenis_tanggungan' => 'required',
+            ]);
 
-        $get_id = IdentitasKuisioner::where('nama_lengkap', $request->nama_lengkap)->get('id');
-        $data_kuisioner_pertama = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->first();
+            IdentitasKuisioner::create([
+                'nama_lengkap' => $request->nama_lengkap,
+                'no_telepon' => $request->nomor_telepon,
+                'jenis_rawat' => $request->jenis_rawat,
+                'jenis_tanggungan' => $request->jenis_tanggungan,
+                'created_at' => $time_now,
+                'updated_at' => $time_now,
+            ]);
 
 
-        // store session identitas kuisioner
-        session([
-            'identitas_kuisioner_id' => $get_id[0]->id,
-        ]);
+            $get_id = IdentitasKuisioner::where('no_telepon', $request->nomor_telepon)->get('id');
+            $data_kuisioner_pertama = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->first();
 
-        $current_index = 0;
-
-        return redirect()->route('kuisioner', [$data_kuisioner_pertama->id, $get_id[0]->id, $current_index])->with('success', 'Identitas kuisioner berhasil disimpan');
+            // store session identitas kuisioner
+            session([
+                'identitas_kuisioner_id' => $get_id[0]->id,
+            ]);
+            $current_index = 0;
+            return redirect()->route('kuisioner', [$data_kuisioner_pertama->id, $get_id[0]->id, $current_index])->with('success', 'Identitas kuisioner berhasil disimpan');
+        }
     }
 
     public function kuisionerApi()
     {
-
-
         $data_kuisioner_id = DB::table('kuisioners')->orderBy('indeks_id', 'asc')->get('id');
 
 
@@ -183,13 +185,13 @@ class HomeController extends Controller
             return redirect()->route('kosong')->with('error', 'Kuisioner tidak ditemukan / belum di inputkan');
         } else {
             if (Kuisioner::find($id) == null) {
-                return redirect()->route('kosong')->with('error', 'Kuisioner tidak ditemukan / belum di inputkan');
+                return redirect()->route('kosong')->with('error', 'Kuisioner dengan id ' . $id . ' tidak ditemukan');
             } else {
                 if (IdentitasKuisioner::find($user_id) == null) {
-                    return redirect()->route('kosong')->with('error', 'Identitas kuisioner tidak ditemukan / belum di inputkan');
+                    return redirect()->route('kosong')->with('error', 'Identitas kuisioner tidak di temukan');
                 } else {
                     if (IdentitasKuisioner::find($user_id)->selesai_kuisioner == 'selesai') {
-                        return redirect()->route('kuisioner.success')->with('error', 'Kuisioner sudah selesai di isi, silahkan isi kuisioner dengan identitas yang berbeda. Terima kasih');
+                        return redirect()->route('kuisioner.success')->with('error', 'Kuisioner sudah selesai di isi, silahkan isi kuisioner dengan Nomor Telepon yang berbeda. Terima kasih');
                     } else {
                         $data_kuisioner = Kuisioner::find($id);
                         $user_id = $user_id;

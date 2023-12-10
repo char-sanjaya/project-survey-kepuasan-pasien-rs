@@ -5,18 +5,18 @@
 @section('content-front')
     <div class="row">
         <div class="col">
-            <span>
-                <h1>Kritik Dan Saran</h1>
-            </span>
+            <div class="p-3 saran-kritik">
+                <h1 class="mt-3 text-white">SARAN DAN KRITIK</h1>
+            </div>
             <form method="POST" action="{{ route('kritik-saran.store') }}">
                 @csrf
-                <div class="mb-3">
-                    <label for="nama-lengkap" class="form-label">Nama Lengkap</label>
+                <div class="mb-3 mt-4">
+
                     <input type="text" class="form-control" name="nama_lengkap" id="nama-lengkap" placeholder="Nama Lengkap"
                         required autofocus>
                 </div>
                 <div class="mb-3">
-                    <label for="jenis-rawat" class="form-label">Jenis Rawat</label>
+
                     <select class="form-select" name="jenis_rawat" required aria-label="Default select example"
                         id="jenis-rawat">
 
@@ -25,13 +25,14 @@
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label for="bagian" class="form-label">Bagian</label>
-                    <select class="form-select" name="bagian" required aria-label="Default select example" id="bagian">
+                    <label for="bagian">Bagian</label>
+                    <select class="form-select" name="bagian" required aria-label="Default select example" id="bagian"
+                        placeholder="Bagian">
 
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label for="indikator" class="form-label">Indikator</label>
+                    <label for="indikator">Indikator</label>
                     <select class="form-select" name="indikator" required aria-label="Default select example"
                         id="indikator">
                         @foreach ($data_indeks as $item)
@@ -40,10 +41,14 @@
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label for="exampleFormControlTextarea1" class="form-label">Saran dan Kritik</label>
-                    <textarea class="form-control" name="saran_kritik" required id="exampleFormControlTextarea1" rows="3"></textarea>
+
+                    <textarea class="form-control" name="saran_kritik" placeholder="Saran Dan Kritik" required
+                        id="exampleFormControlTextarea1" rows="3"></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Kirim</button>
+                <div class="d-grid gap-2 col-6 mx-auto">
+                    <button class="btn btn-primary rounded-pill btn-success btn-lg" type="submit">Kirim</button>
+
+                </div>
             </form>
         </div>
 

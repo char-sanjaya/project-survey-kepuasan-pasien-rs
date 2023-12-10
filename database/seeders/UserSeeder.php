@@ -28,7 +28,7 @@ class UserSeeder extends Seeder
             ],
             [
                 'name' => 'Admin Farmasi',
-                'email' => 'kasir@rsqdr.com',
+                'email' => 'farmasi@rsqdr.com',
                 'role' => 'admin-farmasi',
                 'password' => bcrypt('12345678'),
             ],

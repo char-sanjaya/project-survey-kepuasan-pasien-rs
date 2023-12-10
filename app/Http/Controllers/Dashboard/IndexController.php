@@ -12,6 +12,7 @@ use App\Models\IdentitasKuisioner;
 use App\Models\Jawaban;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class IndexController extends Controller
 {
@@ -20,9 +21,6 @@ class IndexController extends Controller
         $day = date('d');
         $month = date('m');
         $year = date('Y');
-
-
-
 
         $sangat_memuaskan_id = DB::table('jawabans')->where('name', 'Sangat Memuaskan')->value('id');
         $memuaskan_id = DB::table('jawabans')->where('name', 'Memuaskan')->value('id');
@@ -58,28 +56,23 @@ class IndexController extends Controller
             $tanggal[$i] = $i;
         }
 
+        // kuisioner
 
+        // filter responden yang sudah selesai
+        $identitas = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->count();
+        // tanpa filter responden yang sudah selesai
+        // $identitas = IdentitasKuisioner::all()->count();
 
-
-
-
-
-
-
-
-
-
-
-
-
-        // count data 
-        $indeks = Indek::all()->count();
-        $kuisioner = Kuisioner::all()->count();
-        $jawaban = RespondenKuisioner::all()->count();
-        $identitas = IdentitasKuisioner::all()->count();
-        $feedback = Feedback::all()->count();
+        // laporan
+        if (Auth::user()->role == 'superadmin') {
+            $feedback = Feedback::orderBy('created_at', 'desc')->count();
+        } else {
+            // get bagian_id (rol)
+            $bagian_id = DB::table('bagians')->where('role', Auth::user()->role)->value('id');
+            $feedback = Feedback::where('bagian_id', $bagian_id)->orderBy('created_at', 'desc')->count();
+        }
         $feedback_proses = Feedback::where('status_laporan', 'Proses')->count();
         $feedback_selesai = Feedback::where('status_laporan', 'Selesai')->count();
-        return view('dashboard.index', compact('indeks', 'kuisioner', 'jawaban', 'identitas', 'feedback', 'feedback_proses', 'feedback_selesai', 'sangat_memuaskan', 'memuaskan', 'kurang_memuaskan', 'tidak_memuaskan', 'tanggal'));
+        return view('dashboard.index', compact('identitas', 'feedback', 'feedback_proses', 'feedback_selesai', 'sangat_memuaskan', 'memuaskan', 'kurang_memuaskan', 'tidak_memuaskan', 'tanggal'));
     }
 }

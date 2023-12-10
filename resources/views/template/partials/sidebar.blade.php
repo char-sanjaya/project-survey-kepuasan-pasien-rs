@@ -28,59 +28,36 @@
 
         <!-- Components -->
         <li class="menu-header small text-uppercase"><span class="menu-header-text">All Menu</span></li>
-        {{-- indeks --}}
-        <li
-            class="menu-item {{ Route::currentRouteName() == 'dashboard.indeks.index' ||
-            Route::currentRouteName() == 'dashboard.indeks.create' ||
-            Route::currentRouteName() == 'dashboard.indeks.edit' ||
-            Route::currentRouteName() == 'dashboard.indeks.show'
-                ? 'active'
-                : '' }}">
-            <a href="{{ route('dashboard.indeks.index') }}" class="menu-link ">
-                <i class="menu-icon tf-icons bx bx-globe-alt"></i>
-                <div data-i18n="Basic">Indeks</div>
-            </a>
-        </li>
-        <!-- / indeks -->
-
-        <li
-            class="menu-item {{ Route::currentRouteName() == 'dashboard.kuisioner.index' ||
-            Route::currentRouteName() == 'dashboard.kuisioner.create' ||
-            Route::currentRouteName() == 'dashboard.kuisioner.edit' ||
-            Route::currentRouteName() == 'dashboard.kuisioner.show'
-                ? 'active'
-                : '' }}">
-            <a href="{{ route('dashboard.kuisioner.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-shape-square "></i>
-                <div data-i18n="Basic">Kuisioner</div>
-            </a>
-        </li>
-        <li
-            class="menu-item  {{ Route::currentRouteName() == 'dashboard.jawaban.index' ||
-            Route::currentRouteName() == 'dashboard.jawaban.create' ||
-            Route::currentRouteName() == 'dashboard.jawaban.edit' ||
-            Route::currentRouteName() == 'dashboard.jawaban.show'
-                ? 'active'
-                : '' }}">
-            <a href="{{ route('dashboard.jawaban.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-edit "></i>
-                <div data-i18n="Basic">Jawaban</div>
-            </a>
-        </li>
         @if (Auth::user()->role == 'superadmin')
+            {{-- indeks --}}
             <li
-                class="menu-item {{ Route::currentRouteName() == 'dashboard.bagian.index' ||
-                Route::currentRouteName() == 'dashboard.bagian.create' ||
-                Route::currentRouteName() == 'dashboard.bagian.edit' ||
-                Route::currentRouteName() == 'dashboard.bagian.show'
+                class="menu-item {{ Route::currentRouteName() == 'dashboard.indeks.index' ||
+                Route::currentRouteName() == 'dashboard.indeks.create' ||
+                Route::currentRouteName() == 'dashboard.indeks.edit' ||
+                Route::currentRouteName() == 'dashboard.indeks.show'
                     ? 'active'
                     : '' }}">
-                <a href="{{ route('dashboard.bagian.index') }}" class="menu-link">
-                    <i class="menu-icon tf-icons bx bxs-dashboard "></i>
-                    <div data-i18n="Basic">Bagian</div>
+                <a href="{{ route('dashboard.indeks.index') }}" class="menu-link ">
+                    <i class="menu-icon tf-icons bx bx-globe-alt"></i>
+                    <div data-i18n="Basic">Indeks</div>
+                </a>
+            </li>
+            <!-- / indeks -->
+
+            <li
+                class="menu-item {{ Route::currentRouteName() == 'dashboard.kuisioner.index' ||
+                Route::currentRouteName() == 'dashboard.kuisioner.create' ||
+                Route::currentRouteName() == 'dashboard.kuisioner.edit' ||
+                Route::currentRouteName() == 'dashboard.kuisioner.show'
+                    ? 'active'
+                    : '' }}">
+                <a href="{{ route('dashboard.kuisioner.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-shape-square "></i>
+                    <div data-i18n="Basic">Kuisioner</div>
                 </a>
             </li>
         @endif
+
 
         <li
             class="menu-item {{ Route::currentRouteName() == 'dashboard.responden.index' ||
