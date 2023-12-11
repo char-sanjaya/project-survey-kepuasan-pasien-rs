@@ -47,18 +47,13 @@ class KritikSaranController extends Controller
         if (Auth::user()->role != 'superadmin') {
             return redirect()->route('dashboard');
         } else {
-            // find data by id
-            $data = Feedback::findOrFail($kritikSaran->id);
-
-            // update data
+            $data = Feedback::find($kritikSaran->id);
             $data->status_laporan = request('status_laporan');
-
-            // save data
             $data->save();
 
 
 
-            return redirect()->route('dashboard.kritik-saran.detail.master');
+            return redirect()->route('dashboard.kritik-saran.detail.master', $kritikSaran->id);
         }
         return view('dashboard.kritik-saran.detail-master', compact('kritikSaran'));
     }

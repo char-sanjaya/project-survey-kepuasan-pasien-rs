@@ -50,6 +50,12 @@ class UserSeeder extends Seeder
                 'role' => 'admin-ruangan',
                 'password' => bcrypt('12345678'),
             ],
+            [
+                'name' => 'Admin Kasir',
+                'email' => 'kasir@rsqadr.com',
+                'role' => 'admin-kasir',
+                'password' => bcrypt('12345678'),
+            ]
 
         ];
 

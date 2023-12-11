@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Kuisioner;
 use App\Models\IdentitasKuisioner;
 use App\Models\RespondenKuisioner;
 use Illuminate\Support\Facades\DB;
@@ -26,8 +27,16 @@ class RespondenController extends Controller
     public function detailResponden($id)
     {
 
-        $respondens = RespondenKuisioner::where('identitas_kuisioner_id', $id)->get(['kuisioner_id', 'jawaban_id', 'created_at']);
+        $total_pertanyaan = Kuisioner::count();
 
-        return view('dashboard.responden.detail', compact('respondens'));
+
+        $respondens = RespondenKuisioner::where('identitas_kuisioner_id', $id)->get();
+
+        $skor = RespondenKuisioner::where('identitas_kuisioner_id', $id)->sum('skor');
+
+        $caluculate_total_skor = intval($skor) / $total_pertanyaan * 25;
+        $total = intval($caluculate_total_skor);
+
+        return view('dashboard.responden.detail', compact('respondens', 'total'));
     }
 }

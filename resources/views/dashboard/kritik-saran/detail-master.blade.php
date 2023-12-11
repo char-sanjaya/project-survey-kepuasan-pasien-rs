@@ -23,12 +23,40 @@
                             <h6>{{ $kritikSaran->indek->jenis }}</h6>
                             <h6>{{ $kritikSaran->saran_kritik }}</h6>
 
-                            <button class="btn btn-success" id="proses">
-                                Proses
-                            </button>
-                            <button class="btn btn-danger" id="selesai">
-                                Selesai
-                            </button>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <form id="form-proses" method="POST"
+                                    action="{{ route('dashboard.kritik-saran.store', $kritikSaran->id) }}">
+                                    <input type="hidden" name="status_laporan" value="Proses">
+                                    <input type="hidden" name="id" value="{{ $kritikSaran->id }}">
+                                    @csrf
+                                    <button class="btn btn-success me-md-2" type="submit" id="proses"
+                                        {{ $kritikSaran->status_laporan == 'Selesai' || $kritikSaran->status_laporan == 'Proses' ? 'disabled' : '' }}>
+                                        @if ($kritikSaran->status_laporan == 'Proses')
+                                            <i class="fas fa-check"></i> Sedang Diproses
+                                        @elseif ($kritikSaran->status_laporan == 'Selesai')
+                                            <i class="fas fa-check"></i> Selesai
+                                        @else
+                                            <i class="fas fa-check"></i> Proses
+                                        @endif
+                                    </button>
+                                </form>
+
+                                <form id="form-selesai" method="POST"
+                                    action="{{ route('dashboard.kritik-saran.store', $kritikSaran->id) }}">
+                                    <input type="hidden" name="status_laporan" value="Selesai">
+                                    <input type="hidden" name="id" value="{{ $kritikSaran->id }}">
+                                    @csrf
+                                    <button class="btn btn-danger me-md-2" type="submit" id="selesai"
+                                        {{ $kritikSaran->status_laporan == 'Selesai' ? 'disabled' : '' }}>
+                                        @if ($kritikSaran->status_laporan == 'Selesai')
+                                            <i class="fas fa-check"></i> Sudah Selesai
+                                        @else
+                                            <i class="fas fa-check"></i> Selesai
+                                        @endif
+                                    </button>
+                                </form>
+                            </div>
 
                         </div>
                     </div>
@@ -43,35 +71,11 @@
         let proses = document.getElementById('proses');
         let selesai = document.getElementById('selesai');
 
-        // jika tombol proses di klik maka akan mengubah status menjadi proses dan mengubah warna tombol menjadi disabled
-        proses.addEventListener('click', function() {
-            proses.classList.add('disabled');
-            proses.innerHTML = 'Sedang diProses...';
-            proses.style.backgroundColor = '#28a745';
-            proses.style.borderColor = '#28a745';
-            proses.style.color = '#fff';
-            proses.style.cursor = 'not-allowed';
-            proses.style.pointerEvents = 'none';
-            selesai.classList.remove('disabled');
-            selesai.style.backgroundColor = '#dc3545';
-            selesai.style.borderColor = '#dc3545';
-            selesai.style.color = '#fff';
-            selesai.style.cursor = 'pointer';
-            selesai.style.pointerEvents = 'auto';
+        let formProses = document.getElementById('form-proses');
 
-            // mengirim data ke controller
-            $.ajax({
-                url: "{{ route('dashboard.kritik-saran.store', $kritikSaran->id) }}",
-                type: "POST",
-                data: {
-                    _method: 'PUT',
-                    _token: '{{ csrf_token() }}',
-                    status_laporan: 'Diproses'
-                },
-                success: function(data) {
-                    console.log(data);
-                }
-            });
+        proses.addEventListener('click', function(e) {
+            e.preventDefault();
+            formProses.submit();
         });
     </script>
 @endsection

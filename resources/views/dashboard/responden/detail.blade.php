@@ -14,7 +14,9 @@
                                 <tr>
                                     <th>No</th>
                                     <th>Kuisioner</th>
-                                    <th>jawaban</th>
+                                    <th>Jawaban</th>
+                                    <th>Bagian</th>
+                                    <th>Skor</th>
                                     <th>Created At</th>
 
                                 </tr>
@@ -31,6 +33,12 @@
                                             <strong>{{ $data->jawaban->name }}</strong>
                                         </td>
                                         <td>
+                                            <strong>{{ $data->bagian }}</strong>
+                                        </td>
+                                        <td>
+                                            <strong>{{ $data->skor }}</strong>
+                                        </td>
+                                        <td>
                                             <strong>{{ $data->created_at }}</strong>
                                         </td>
 
@@ -42,6 +50,10 @@
                                         <td colspan="3" class="text-center">Data Kosong</td>
                                     </tr>
                                 @endforelse
+                                <tr>
+                                    <td colspan="3" class="text-center"><strong>Total Skor</strong></td>
+                                    <td colspan="3" class="text-center"><strong>{{ $total }}</strong></td>
+                                </tr>
 
                             </tbody>
                         </table>

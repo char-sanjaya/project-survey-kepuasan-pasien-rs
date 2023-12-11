@@ -30,9 +30,21 @@
                                         </td>
 
                                         <td>
-                                            <h1 class="fw-bold">
-                                                <i class='bx bx-check' style="font-size: 30px;"></i>
-                                            </h1>
+
+                                            @if ($data->status_laporan == 'Proses')
+                                                <strong>
+                                                    Proses
+                                                </strong>
+                                            @elseif ($data->status_laporan == 'Selesai')
+                                                <strong>
+                                                    Selesai
+                                                </strong>
+                                            @else
+                                                <strong>
+                                                    Belum Diproses
+                                                </strong>
+                                            @endif
+
 
                                         </td>
 
