@@ -17,6 +17,7 @@
                                     <th>Nomor Telepon</th>
                                     <th>Jenis Rawat</th>
                                     <th>Jenis Tanggungan</th>
+                                    <th>Skor</th>
                                     <th>Opsi</th>
                                 </tr>
                             </thead>
@@ -36,6 +37,9 @@
 
                                         <td>
                                             <strong>{{ $data->jenis_tanggungan }}</strong>
+                                        </td>
+                                        <td>
+                                            <strong>{{ $data->total_skor }}</strong>
                                         </td>
 
                                         <td>

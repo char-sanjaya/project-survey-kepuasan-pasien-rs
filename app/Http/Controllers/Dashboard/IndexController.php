@@ -18,51 +18,57 @@ class IndexController extends Controller
 {
     public function index()
     {
-        $day = date('d');
-        $month = date('m');
-        $year = date('Y');
 
-        $sangat_memuaskan_id = DB::table('jawabans')->where('name', 'Sangat Memuaskan')->value('id');
-        $memuaskan_id = DB::table('jawabans')->where('name', 'Memuaskan')->value('id');
-        $kurang_memuaskan_id = DB::table('jawabans')->where('name', 'Cukup Memuaskan')->value('id');
-        $tidak_memuaskan_id = DB::table('jawabans')->where('name', 'Tidak Memuaskan')->value('id');
-
-        // cek bulan ini ada berapa hari
-        $days_in_month = Carbon::now()->daysInMonth;
+        $dt = new Carbon();
+        $dt->TimeZone('Asia/Jakarta');
+        $time_now = $dt->toDateTimeString();
+        // get day month year from time stamp
+        $day_now = date('d', strtotime($time_now));
+        $month_now = date('m', strtotime($time_now));
+        $year_now = date('Y', strtotime($time_now));
 
 
-        // for ($i = $days_in_month; $i >= $day; $i--) {
-        //     $sangat_memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $sangat_memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-        //     $memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-        //     $kurang_memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $kurang_memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-        //     $tidak_memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $tidak_memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-        //     $tanggal[$i] = $i;
-        // }
+        // ================================================================
+        // Grafik per hari
+        // filter responden yang sudah selesai dan tanggal sekarang (today) dari tabel identitas_kuisioner
 
+        for ($i = $day_now - 0; $i >= 1; $i--) {
+            $total_responden_tanggal_sekarang = DB::table('identitas_kuisioners')->where('selesai_kuisioner', 'selesai')->whereDay('created_at', $i)->whereMonth('created_at', $month_now)->whereYear('created_at', $year_now)->count();
+            $skor_total_tanggal_sekarang = DB::table('identitas_kuisioners')->where('selesai_kuisioner', 'selesai')->whereDay('created_at', $i)->whereMonth('created_at', $month_now)->whereYear('created_at', $year_now)->sum('total_skor');
 
-
-        // // count data RespondenKuisioner where jawaban_id = sangat_memuaskan_id and created_at = today
-        // $sangat_memuaskan = RespondenKuisioner::where('jawaban_id', $sangat_memuaskan_id)->whereDay('created_at', $day)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-        // $memuaskan = RespondenKuisioner::where('jawaban_id', $memuaskan_id)->whereDay('created_at', $day)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-        // $kurang_memuaskan = RespondenKuisioner::where('jawaban_id', $kurang_memuaskan_id)->whereDay('created_at', $day)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-        // $tidak_memuaskan = RespondenKuisioner::where('jawaban_id', $tidak_memuaskan_id)->whereDay('created_at', $day)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-
-
-        for ($i = $day - 0; $i >= 1; $i--) {
-            $sangat_memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $sangat_memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-            $memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-            $kurang_memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $kurang_memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
-            $tidak_memuaskan[$i] = DB::table('responden_kuisioners')->where('jawaban_id', $tidak_memuaskan_id)->whereDay('created_at', $i)->whereMonth('created_at', $month)->whereYear('created_at', $year)->count();
+            //divide by zero
+            if ($total_responden_tanggal_sekarang != 0) {
+                $skor_total_hari_ini[$i] = $skor_total_tanggal_sekarang / $total_responden_tanggal_sekarang;
+            } else {
+                $skor_total_hari_ini[$i] = 0;
+            }
             $tanggal[$i] = $i;
         }
 
+        // ===========================================================================================================
+        // Grafik jenis rawat
+
+        $rawat_jalan = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->where('jenis_rawat', 'Rawat-Jalan')->count();
+        $rawat_inap = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->where('jenis_rawat', 'Rawat-Inap')->count();
+
+        // ===========================================================================================================
+        // Grafik jenis Tanggungan
+
+        $tanggungan_bpjs = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->where('jenis_tanggungan', 'BPJS')->count();
+        $tanggungan_pribadi = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->where('jenis_tanggungan', 'pribadi')->count();
+        $tanggungan_asuransi = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->where('jenis_tanggungan', 'asuransi')->count();
+
+        // ===========================================================================================================
         // kuisioner
 
         // filter responden yang sudah selesai
-        $identitas = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->count();
+        $responden = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->count();
+        $skor_total = (IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->sum('total_skor') / $responden);
         // tanpa filter responden yang sudah selesai
         // $identitas = IdentitasKuisioner::all()->count();
 
+
+        // ================================================================
         // laporan
         if (Auth::user()->role == 'superadmin') {
             $feedback = Feedback::orderBy('created_at', 'desc')->count();
@@ -73,6 +79,6 @@ class IndexController extends Controller
         }
         $feedback_proses = Feedback::where('status_laporan', 'Proses')->count();
         $feedback_selesai = Feedback::where('status_laporan', 'Selesai')->count();
-        return view('dashboard.index', compact('identitas', 'feedback', 'feedback_proses', 'feedback_selesai', 'sangat_memuaskan', 'memuaskan', 'kurang_memuaskan', 'tidak_memuaskan', 'tanggal'));
+        return view('dashboard.index', compact('responden', 'feedback', 'feedback_proses', 'feedback_selesai', 'skor_total_hari_ini', 'tanggal', 'skor_total', 'rawat_jalan', 'rawat_inap', 'tanggungan_bpjs', 'tanggungan_pribadi', 'tanggungan_asuransi'));
     }
 }
