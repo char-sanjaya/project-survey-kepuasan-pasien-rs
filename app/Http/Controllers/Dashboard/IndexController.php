@@ -64,6 +64,7 @@ class IndexController extends Controller
         // filter responden yang sudah selesai
         $responden = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->count();
         $skor_total = (IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->sum('total_skor') / $responden);
+        $total_skor_kuisioner = number_format($skor_total, 2, ',', '.');
         // tanpa filter responden yang sudah selesai
         // $identitas = IdentitasKuisioner::all()->count();
 
@@ -79,6 +80,6 @@ class IndexController extends Controller
         }
         $feedback_proses = Feedback::where('status_laporan', 'Proses')->count();
         $feedback_selesai = Feedback::where('status_laporan', 'Selesai')->count();
-        return view('dashboard.index', compact('responden', 'feedback', 'feedback_proses', 'feedback_selesai', 'skor_total_hari_ini', 'tanggal', 'skor_total', 'rawat_jalan', 'rawat_inap', 'tanggungan_bpjs', 'tanggungan_pribadi', 'tanggungan_asuransi'));
+        return view('dashboard.index', compact('responden', 'feedback', 'feedback_proses', 'feedback_selesai', 'skor_total_hari_ini', 'tanggal', 'total_skor_kuisioner', 'rawat_jalan', 'rawat_inap', 'tanggungan_bpjs', 'tanggungan_pribadi', 'tanggungan_asuransi'));
     }
 }

@@ -254,7 +254,7 @@
                                     </div>
                                 </div>
                                 <span>Skor Jawaban Seluruh Responden</span>
-                                <h3 class="card-title text-nowrap mb-1">{{ $skor_total }}</h3>
+                                <h3 class="card-title text-nowrap mb-1">{{ $total_skor_kuisioner }}</h3>
                             </div>
                         </div>
                     </div>
