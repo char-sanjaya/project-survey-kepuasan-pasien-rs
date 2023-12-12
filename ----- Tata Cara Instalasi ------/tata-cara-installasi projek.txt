@@ -72,7 +72,7 @@ password = 12345678
 Akun Admin Poli
 username = poli
 email = Admin Poli
-password = poli@rsqadr.com
+password = 12345678
 
 Akun Admin IGD Lab
 username = igd-lab
