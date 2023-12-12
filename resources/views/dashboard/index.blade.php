@@ -42,7 +42,7 @@
                     },
                     yaxis: {
                         title: {
-                            text: 'Jumlah Responden'
+                            text: 'Total Skor Responden'
                         }
                     },
                     fill: {
@@ -153,8 +153,8 @@
                                             <i class="bx bx-dots-vertical-rounded"></i>
                                         </button>
                                         <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                                            <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                            <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                            <a class="dropdown-item" href="{{ route('dashboard.responden.index') }}">View
+                                                More</a>
                                         </div>
                                     </div>
                                 </div>
@@ -176,8 +176,14 @@
                                             <i class="bx bx-dots-vertical-rounded"></i>
                                         </button>
                                         <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                                            <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                            <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                            @if (Auth::user()->role == 'superadmin')
+                                                <a class="dropdown-item"
+                                                    href="{{ route('dashboard.kritik-saran.index.master') }}">View More</a>
+                                            @else
+                                                <a class="dropdown-item"
+                                                    href="{{ route('dashboard.kritik-saran.index.admin') }}">View More</a>
+                                            @endif
+
                                         </div>
                                     </div>
                                 </div>
@@ -201,8 +207,9 @@
                                                 <i class="bx bx-dots-vertical-rounded"></i>
                                             </button>
                                             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                                <a class="dropdown-item"
+                                                    href="{{ route('dashboard.kritik-saran.index.master') }}">View More</a>
+
                                             </div>
                                         </div>
                                     </div>
@@ -224,8 +231,9 @@
                                                 <i class="bx bx-dots-vertical-rounded"></i>
                                             </button>
                                             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                                                <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                                <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+                                                <a class="dropdown-item"
+                                                    href="{{ route('dashboard.kritik-saran.index.master') }}">View More</a>
+
                                             </div>
                                         </div>
                                     </div>
@@ -242,16 +250,7 @@
                                     <div class="avatar flex-shrink-0">
                                         <i class='bx bx-calculator' style="font-size: 50px;"></i>
                                     </div>
-                                    <div class="dropdown">
-                                        <button class="btn p-0" type="button" id="cardOpt6" data-bs-toggle="dropdown"
-                                            aria-haspopup="true" aria-expanded="false">
-                                            <i class="bx bx-dots-vertical-rounded"></i>
-                                        </button>
-                                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                                            <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                                            <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                                        </div>
-                                    </div>
+
                                 </div>
                                 <span>Skor Jawaban Seluruh Responden</span>
                                 <h3 class="card-title text-nowrap mb-1">{{ $total_skor_kuisioner }}</h3>

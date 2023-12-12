@@ -1,0 +1,100 @@
+Project Administrasi 
+Project Administrasi untuk AKSI RS QADR
+
+--------------------------------------------------------------------
+require: 
+- xampp terbaru sudah include php 8.2 atau 8.1
+- composer terbaru 
+
+--------------------------------------------------------------------
+
+Langkah penggunaan:
+
+1. clone project pada github 
+
+
+2. Jalankan di terminal dalam direktori project (project-kepuasan-pasien) dengan klik kanan git bash atau dengan terminal lainya dengan perintah di bawah:
+
+composer install
+
+
+3. Ubah file .env.example menjadi .env 
+
+rename .env.example menjadi .env edit nama DB_DATABASE dengan nama bebas
+
+
+4. Jalankan key generate pada terminal dengan perintah di bawah:
+
+php artisan key:generate
+
+
+5. Jalankan migrate dengan seed pada terminal dengan perintah di bawah:
+
+php artisan migrate --seed
+
+
+6. Jalankan artisan kemudian check di browser dengan link pada terminal dengan perintah di bawah:
+
+php artisan serve 
+
+
+-----------------------------------------
+OPSIONAL
+Untuk membersihkan database dan migrate ulang ketikan perintah berikut pada terminal:
+
+php artisan migrate:fresh --seed
+
+
+------------------------------------------
+
+URL LOGIN STAFF
+
+http://{domain}/login-staff
+
+------------------------------------------
+Akun:
+
+Akun Super Admin
+username = superadmin
+email = superadmin@rsqadr.com
+password = 12345678
+
+Akun Admin Pendaftaran
+username = pendaftaran
+email = pendaftaran@rsqadr.com
+password = 12345678
+
+Akun Admin Farmasi
+username = farmasi
+email = farmasi@rsqdr.com
+password = 12345678
+
+Akun Admin Poli
+username = poli
+email = Admin Poli
+password = poli@rsqadr.com
+
+Akun Admin IGD Lab
+username = igd-lab
+email = igd-Lab@rsqadr.com
+password = 12345678
+
+Akun Admin Ruangan
+username = ruangan
+email = ruangan@rsqadr.com
+password = 12345678
+
+Akun Admin Kasir
+username = kasir
+email = kasir@rsqadr.com
+password = 12345678
+
+------------------------------------------
+
+Role User:
+1 = Superadmin
+2 = admin masing masing bagian (Pendaftaran, Kasir, Ruangan, dll)
+
+------------------------------------------
+Tech Stack
+Backend: Laravel 10

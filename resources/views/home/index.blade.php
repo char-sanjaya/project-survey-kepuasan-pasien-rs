@@ -1,6 +1,6 @@
 @extends('template.main')
 
-@section('title-front', 'Home')
+@section('title-front', 'AKSI RSQ | Home')
 
 @section('content-front')
     <div class="row">

@@ -11,13 +11,13 @@
 
             // export table to excel format and download
             let wb = XLSX.utils.table_to_book(table, {
-                sheet: "DATA LAPORAN" + {{ Auth::user()->name }} + ",
+                sheet: "DATA LAPORAN ADMIN",
             });
             XLSX.write(wb, {
                 bookType: "xlsx",
                 type: "base64",
             });
-            XLSX.writeFile(wb, "Laporan.xlsx");
+            XLSX.writeFile(wb, "Laporan Admin.xlsx");
 
 
         }

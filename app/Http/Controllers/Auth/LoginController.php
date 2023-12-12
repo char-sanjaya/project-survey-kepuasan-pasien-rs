@@ -16,7 +16,7 @@ class LoginController extends Controller
     {
         // dd($request->all());
         $credentials = $request->validate([
-            'email' => ['required'],
+            'username' => ['required'],
             'password' => ['required'],
         ]);
 

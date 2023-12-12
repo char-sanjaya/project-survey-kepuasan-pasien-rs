@@ -18,7 +18,7 @@ class RespondenController extends Controller
         // $datas = IdentitasKuisioner::orderBy('created_at', 'desc')->get();
 
         // ambil semua data responden dengan filter sudah selesai
-        $datas = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->orderBy('created_at', 'desc')->get();
+        $datas = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->orderBy('created_at', 'asc')->get();
 
 
         return view('dashboard.responden.index', compact('datas'));

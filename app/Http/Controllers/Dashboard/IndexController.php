@@ -32,7 +32,7 @@ class IndexController extends Controller
         // Grafik per hari
         // filter responden yang sudah selesai dan tanggal sekarang (today) dari tabel identitas_kuisioner
 
-        for ($i = $day_now - 0; $i >= 1; $i--) {
+        for ($i = $day_now; $i >= 1; $i--) {
             $total_responden_tanggal_sekarang = DB::table('identitas_kuisioners')->where('selesai_kuisioner', 'selesai')->whereDay('created_at', $i)->whereMonth('created_at', $month_now)->whereYear('created_at', $year_now)->count();
             $skor_total_tanggal_sekarang = DB::table('identitas_kuisioners')->where('selesai_kuisioner', 'selesai')->whereDay('created_at', $i)->whereMonth('created_at', $month_now)->whereYear('created_at', $year_now)->sum('total_skor');
 
@@ -63,7 +63,14 @@ class IndexController extends Controller
 
         // filter responden yang sudah selesai
         $responden = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->count();
-        $skor_total = (IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->sum('total_skor') / $responden);
+        if ($responden != 0) {
+            $skor_total = IdentitasKuisioner::where('selesai_kuisioner', 'selesai')->sum('total_skor');
+            $skor_total = $skor_total / $responden;
+        } else {
+            $skor_total = 0;
+        }
+
+
         $total_skor_kuisioner = number_format($skor_total, 2, ',', '.');
         // tanpa filter responden yang sudah selesai
         // $identitas = IdentitasKuisioner::all()->count();

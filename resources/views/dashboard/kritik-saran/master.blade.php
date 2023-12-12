@@ -17,7 +17,7 @@
                 bookType: "xlsx",
                 type: "base64",
             });
-            XLSX.writeFile(wb, "LaporanMaster.xlsx");
+            XLSX.writeFile(wb, "Laporan Master.xlsx");
 
 
         }

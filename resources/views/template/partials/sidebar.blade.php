@@ -1,12 +1,15 @@
 <!-- Menu -->
 
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
-    <div class="app-brand demo">
+    <div class="app-brand demo " style="background-color: #06811A !important">
         <a href="{{ route('dashboard') }}" class="app-brand-link">
             <span class="app-brand-logo demo">
                 <img src="{{ asset('assets/img/logo.png') }}" alt="Brand Logo" style="width:70px;" class="img-fluid">
             </span>
-            <span class="app-brand-text demo menu-text fw-bolder ms-2">AKSI</span>
+            <span class="app-brand-text demo menu-text fw-bolder ms-2"
+                style="text-transform: uppercase !important; color: white;">AKSI
+                <br>
+                RSQ</span>
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
@@ -18,7 +21,7 @@
 
     <ul class="menu-inner py-1">
         <!-- Dashboard -->
-        <li class="menu-item {{ Route::currentRouteName() == 'dashboard' ? 'active' : '' }}">
+        <li class="menu-item mt-2 {{ Route::currentRouteName() == 'dashboard' ? 'active' : '' }}">
             <a href="{{ route('dashboard') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-home-circle"></i>
                 <div data-i18n="Analytics">Dashboard</div>

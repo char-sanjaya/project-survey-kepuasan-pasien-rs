@@ -2,7 +2,7 @@
 <html lang="en">
 @extends('template.main')
 
-@section('title-front', 'Home')
+@section('title-front', 'AKSI RSQ | Home')
 
 @section('content-front')
     <div class="row text-center d-flex justify-content-center">
