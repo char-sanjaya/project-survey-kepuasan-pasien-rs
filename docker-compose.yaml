@@ -1,0 +1,64 @@
+# ============================================================
+# Survey Kepuasan Pasien RS - Docker Compose
+# Subdomain: survey.char-vm.web.id
+# ============================================================
+
+version: "3"
+
+networks:
+  survey_internal:
+    driver: bridge
+  npm_network:
+    external: true
+
+services:
+  survey_php:
+    build: .
+    container_name: survey_php
+    hostname: survey_php
+    restart: unless-stopped
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+    depends_on:
+      - survey_db
+    networks:
+      - survey_internal
+      - npm_network
+
+  survey_db:
+    image: mariadb:10.6
+    container_name: survey_db
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "127.0.0.1:13311:3306"
+    volumes:
+      - survey_dbdata:/var/lib/mysql
+    environment:
+      MYSQL_DATABASE: survey_pasien_db
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: ${SURVEY_DB_PASSWORD:-SurveyPasien123}
+      MYSQL_ROOT_PASSWORD: ${SURVEY_DB_ROOT_PASSWORD:-SurveyPasien12345}
+    networks:
+      - survey_internal
+
+  survey_nginx:
+    image: nginx:alpine
+    container_name: survey_nginx
+    hostname: survey_nginx
+    restart: unless-stopped
+    expose:
+      - "80"
+    volumes:
+      - .:/var/www/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - survey_php
+    networks:
+      - survey_internal
+      - npm_network
+
+volumes:
+  survey_dbdata:
+    driver: local

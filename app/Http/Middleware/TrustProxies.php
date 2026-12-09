@@ -12,7 +12,9 @@ class TrustProxies extends Middleware
      *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
+    // Only NPM (reverse proxy on the internal Docker network) can reach this app,
+    // so trust X-Forwarded-* headers from private Docker ranges only.
+    protected $proxies = ['172.16.0.0/12', '10.0.0.0/8', '192.168.0.0/16'];
 
     /**
      * The headers that should be used to detect proxies.
